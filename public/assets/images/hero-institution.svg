@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 560" fill="none">
+  <rect width="800" height="560" rx="20" fill="#10263E"/>
+  <circle cx="640" cy="120" r="140" fill="#168B9B" fill-opacity="0.16"/>
+  <circle cx="140" cy="460" r="120" fill="#168B9B" fill-opacity="0.12"/>
+  <rect x="72" y="84" width="656" height="392" rx="16" fill="#163250" stroke="#2B4D70" stroke-width="1.5"/>
+  <rect x="112" y="128" width="260" height="140" rx="12" fill="#10263E" stroke="#168B9B" stroke-width="1.5"/>
+  <rect x="136" y="156" width="120" height="12" rx="6" fill="#168B9B"/>
+  <rect x="136" y="182" width="200" height="10" rx="5" fill="#94A3B8" fill-opacity="0.6"/>
+  <rect x="136" y="204" width="168" height="10" rx="5" fill="#94A3B8" fill-opacity="0.4"/>
+  <rect x="136" y="232" width="88" height="16" rx="8" fill="#168B9B" fill-opacity="0.25"/>
+  <rect x="404" y="128" width="284" height="140" rx="12" fill="#10263E" stroke="#2B4D70" stroke-width="1.5"/>
+  <path d="M436 230L486 192L534 212L594 160L652 178" stroke="#168B9B" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="486" cy="192" r="5" fill="#FFFFFF"/>
+  <circle cx="534" cy="212" r="5" fill="#FFFFFF"/>
+  <circle cx="594" cy="160" r="5" fill="#FFFFFF"/>
+  <circle cx="652" cy="178" r="5" fill="#168B9B"/>
+  <rect x="112" y="296" width="176" height="136" rx="12" fill="#10263E" stroke="#2B4D70"/>
+  <rect x="312" y="296" width="176" height="136" rx="12" fill="#10263E" stroke="#2B4D70"/>
+  <rect x="512" y="296" width="176" height="136" rx="12" fill="#10263E" stroke="#168B9B" stroke-opacity="0.6"/>
+  <circle cx="152" cy="340" r="18" fill="#168B9B" fill-opacity="0.25"/>
+  <rect x="134" y="376" width="120" height="10" rx="5" fill="#E2E8F0" fill-opacity="0.7"/>
+  <rect x="134" y="396" width="90" height="8" rx="4" fill="#94A3B8" fill-opacity="0.5"/>
+  <circle cx="352" cy="340" r="18" fill="#168B9B" fill-opacity="0.25"/>
+  <rect x="334" y="376" width="120" height="10" rx="5" fill="#E2E8F0" fill-opacity="0.7"/>
+  <rect x="334" y="396" width="90" height="8" rx="4" fill="#94A3B8" fill-opacity="0.5"/>
+  <circle cx="552" cy="340" r="18" fill="#168B9B" fill-opacity="0.25"/>
+  <rect x="534" y="376" width="120" height="10" rx="5" fill="#E2E8F0" fill-opacity="0.7"/>
+  <rect x="534" y="396" width="90" height="8" rx="4" fill="#94A3B8" fill-opacity="0.5"/>
+</svg>

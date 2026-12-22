@@ -62,16 +62,16 @@ export function AdminLayout({ children, title, subtitle }: AdminLayoutProps) {
       {/* Sidebar */}
       <aside className="w-full lg:w-64 bg-navy text-white shrink-0 flex flex-col">
         <div className="px-6 py-5 border-b border-white/10 flex items-center justify-between lg:block">
-          <div className="flex items-center gap-3">
-            <BrandMark variant="inverted" className="w-9 h-9 shrink-0" />
+          <div className="flex flex-col gap-2.5">
+            <BrandMark variant="inverted" className="h-8 w-auto" />
             <div>
-              <p className="font-heading font-extrabold text-base tracking-tight">WINSTEPS CMS</p>
+              <p className="font-heading font-extrabold text-sm tracking-tight">WINSTEPS CMS</p>
               <p className="text-[11px] text-slate-300 mt-0.5">Institutional Admin Portal</p>
             </div>
           </div>
           <Link
             to="/"
-            className="lg:hidden inline-flex items-center gap-1.5 text-xs text-teal hover:text-white"
+            className="lg:hidden inline-flex items-center gap-1.5 text-xs text-sky-300 hover:text-white"
           >
             <span>Public Site</span>
             <ExternalLink className="w-3.5 h-3.5" />
@@ -88,7 +88,7 @@ export function AdminLayout({ children, title, subtitle }: AdminLayoutProps) {
                 className={({ isActive }) =>
                   `flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-sm font-medium whitespace-nowrap transition-colors ${
                     isActive
-                      ? 'bg-teal text-white font-semibold'
+                      ? 'bg-brand text-white font-semibold'
                       : 'text-slate-200 hover:bg-white/10 hover:text-white'
                   }`
                 }

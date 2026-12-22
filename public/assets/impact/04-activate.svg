@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 92" fill="none">
+  <!-- 04 A — Activate: vibrant #0645ff wordmark + pulse/spark accent -->
+  <g transform="translate(16, 18)">
+    <rect x="2" y="2" width="52" height="52" rx="14" fill="#0645ff" />
+    <path d="M12 31 H21 L26 17 L32 39 L37 26 H44" stroke="#ffffff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+  </g>
+  <text x="84" y="40" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="11" font-weight="700" letter-spacing="2.2" fill="#0645ff">04 · A</text>
+  <text x="84" y="69" font-family="Manrope, Inter, system-ui, sans-serif" font-size="31" font-weight="800" letter-spacing="-0.8" fill="#0645ff">Activate</text>
+</svg>

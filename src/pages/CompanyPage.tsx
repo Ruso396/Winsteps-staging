@@ -71,7 +71,7 @@ export function CompanyPage() {
       />
 
       {/* Hero */}
-      <section className="bg-navy bg-institutional-grid text-white py-16 sm:py-22 border-b border-navy-light">
+      <section className="bg-navy bg-institutional-grid text-white pt-[116px] pb-16 sm:pt-[136px] sm:pb-20 md:pt-[172px] lg:pt-[184px] lg:pb-22 border-b border-navy-light">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
             <div className="lg:col-span-7 space-y-5">
@@ -149,7 +149,7 @@ export function CompanyPage() {
 
             <Reveal delayMs={70}>
               <div className="h-full rounded-2xl bg-softgrey border border-slate-200 p-8 shadow-subtle">
-                <div className="w-11 h-11 rounded-xl bg-teal-accessible text-white flex items-center justify-center mb-5">
+                <div className="w-11 h-11 rounded-xl bg-brand text-white flex items-center justify-center mb-5">
                   <Target className="w-5 h-5" strokeWidth={1.75} aria-hidden="true" />
                 </div>
                 <h2 className="font-heading text-xl font-bold text-navy">Mission</h2>
@@ -162,7 +162,7 @@ export function CompanyPage() {
 
             <Reveal delayMs={140}>
               <div className="h-full rounded-2xl bg-navy text-white p-8 shadow-card border border-navy-light">
-                <div className="w-11 h-11 rounded-xl bg-teal text-white flex items-center justify-center mb-5">
+                <div className="w-11 h-11 rounded-xl bg-brand text-white flex items-center justify-center mb-5">
                   <Sparkles className="w-5 h-5" strokeWidth={1.75} aria-hidden="true" />
                 </div>
                 <h2 className="font-heading text-xl font-bold text-white">
@@ -191,7 +191,7 @@ export function CompanyPage() {
           <div className="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5">
             {CORPORATE_VALUES.map((val, idx) => (
               <Reveal key={val.name} delayMs={idx * 50}>
-                <div className="h-full bg-white rounded-2xl border border-slate-200 p-6 shadow-subtle hover:border-teal-accessible transition-colors flex flex-col justify-between">
+                <div className="h-full bg-white rounded-2xl border border-slate-200 p-6 shadow-subtle hover:border-brand transition-colors flex flex-col justify-between">
                   <div>
                     <div className="flex items-center justify-between mb-4">
                       <VerifiedSeal variant="teal" size="md" />
@@ -223,7 +223,7 @@ export function CompanyPage() {
               <div className="rounded-2xl bg-softgrey border border-slate-200 p-7 sm:p-9 space-y-5 shadow-subtle">
                 <div className="flex items-center gap-3 text-navy font-heading font-bold text-lg">
                   <div className="w-10 h-10 rounded-xl bg-navy text-white flex items-center justify-center shrink-0">
-                    <ShieldCheck className="w-5 h-5 text-teal" aria-hidden="true" />
+                    <ShieldCheck className="w-5 h-5 text-sky-300" aria-hidden="true" />
                   </div>
                   <span>Safeguarding, Delivery Governance &amp; Responsible AI</span>
                 </div>
@@ -276,7 +276,7 @@ export function CompanyPage() {
                     </div>
                     <div className="p-6 sm:p-7">
                       {profile.metric_label && (
-                        <p className="text-xs font-semibold uppercase tracking-wider text-teal-accessible">
+                        <p className="text-xs font-semibold uppercase tracking-wider text-brand">
                           {profile.metric_label}
                         </p>
                       )}
@@ -320,7 +320,7 @@ export function CompanyPage() {
           <div className="pt-2 flex justify-center">
             <Link
               to="/contact"
-              className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-lg bg-teal-accessible text-white font-semibold hover:bg-teal transition-colors shadow-card"
+              className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-[#0645ff] text-white font-semibold hover:bg-[#0537cc] active:bg-[#042ea8] transition-colors shadow-card"
             >
               <span>Partner With Us</span>
               <ArrowUpRight className="w-4 h-4" aria-hidden="true" />

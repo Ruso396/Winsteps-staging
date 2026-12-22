@@ -116,7 +116,7 @@ export function EcosystemPage() {
       />
 
       {/* Hero */}
-      <section className="bg-navy bg-institutional-grid text-white pt-20 pb-16 sm:pt-24 sm:pb-20 lg:pt-28 lg:pb-24 scroll-mt-24 md:scroll-mt-[120px] border-b border-navy-light">
+      <section className="bg-navy bg-institutional-grid text-white pt-[116px] pb-16 sm:pt-[136px] sm:pb-20 md:pt-[172px] lg:pt-[184px] lg:pb-24 scroll-mt-24 md:scroll-mt-[120px] border-b border-navy-light">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
             <div className="lg:col-span-7 space-y-5">
@@ -136,7 +136,7 @@ export function EcosystemPage() {
               <div className="pt-2">
                 <Link
                   to="/contact"
-                  className="inline-flex items-center gap-2 px-6 py-3.5 rounded-lg bg-teal-accessible text-white font-semibold hover:bg-teal transition-colors shadow-elevated"
+                  className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-brand text-white font-semibold hover:bg-brand-hover transition-colors shadow-elevated"
                 >
                   <span>{heroBanner?.cta_label || 'Explore a Strategic Partnership'}</span>
                   <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
@@ -167,7 +167,7 @@ export function EcosystemPage() {
 
       {/* Sub-navigation anchors */}
       <nav
-        className="bg-white/95 backdrop-blur-md border-b border-slate-200 sticky top-16 sm:top-[76px] md:top-[113px] z-30 shadow-subtle"
+        className="bg-white/95 backdrop-blur-md border-b border-slate-200 sticky top-[76px] sm:top-[84px] md:top-[120px] z-30 shadow-subtle"
         aria-label="Ecosystem section links"
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -182,13 +182,13 @@ export function EcosystemPage() {
                   aria-current={isActive ? 'location' : undefined}
                   className={`relative px-3.5 py-3.5 whitespace-nowrap transition-colors shrink-0 ${
                     isActive
-                      ? 'text-navy font-semibold'
-                      : 'text-charcoal/80 hover:text-teal-accessible'
+                      ? 'text-brand font-semibold'
+                      : 'text-charcoal/80 hover:text-brand'
                   }`}
                 >
                   <span>{link.label}</span>
                   <span
-                    className={`absolute left-3 right-3 bottom-0 h-[2px] rounded-full bg-teal transition-all duration-200 ${
+                    className={`absolute left-3 right-3 bottom-0 h-[2px] rounded-full bg-brand transition-all duration-200 ${
                       isActive ? 'opacity-100 scale-x-100' : 'opacity-0 scale-x-0'
                     }`}
                     aria-hidden="true"
@@ -201,11 +201,11 @@ export function EcosystemPage() {
       </nav>
 
       {/* Pillar 1: Learning & Future Skills */}
-      <section id="learning" className="py-18 sm:py-24 bg-white scroll-mt-36 border-b border-slate-200/80">
+      <section id="learning" className="py-18 sm:py-24 bg-white scroll-mt-48 border-b border-slate-200/80">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
             <div className="max-w-3xl">
-              <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-teal-accessible mb-2.5">
+              <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-brand mb-2.5">
                 <BookOpen className="w-4 h-4" strokeWidth={1.75} aria-hidden="true" />
                 <span>Pillar 01 — Learning &amp; Future Skills</span>
               </div>
@@ -220,7 +220,7 @@ export function EcosystemPage() {
             </div>
             <Link
               to="/contact?requirement=learning"
-              className="inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-navy text-white text-sm font-semibold hover:bg-teal-accessible transition-colors shrink-0 shadow-subtle"
+              className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-brand text-white text-sm font-semibold hover:bg-brand-hover transition-colors shrink-0 shadow-subtle"
             >
               <span>Discuss Learning &amp; Future Skills</span>
               <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -254,7 +254,7 @@ export function EcosystemPage() {
             </div>
           </div>
 
-          <div className="rounded-xl bg-teal-tint border border-teal-accessible/20 px-6 py-5 flex items-start gap-3.5">
+          <div className="rounded-xl bg-brand-tint border border-brand/20 px-6 py-5 flex items-start gap-3.5">
             <VerifiedSeal variant="teal" size="md" className="mt-0.5" />
             <div>
               <h3 className="font-heading text-xs font-bold uppercase tracking-[0.14em] text-navy">
@@ -270,11 +270,11 @@ export function EcosystemPage() {
       </section>
 
       {/* Pillar 2: Career & Industry Connect */}
-      <section id="career" className="py-18 sm:py-24 bg-softgrey scroll-mt-36 border-b border-slate-200">
+      <section id="career" className="py-18 sm:py-24 bg-softgrey scroll-mt-48 border-b border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
             <div className="max-w-3xl">
-              <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-teal-accessible mb-2.5">
+              <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-brand mb-2.5">
                 <Briefcase className="w-4 h-4" strokeWidth={1.75} aria-hidden="true" />
                 <span>Pillar 02 — Career &amp; Industry Connect</span>
               </div>
@@ -289,7 +289,7 @@ export function EcosystemPage() {
             </div>
             <Link
               to="/contact?requirement=career"
-              className="inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-navy text-white text-sm font-semibold hover:bg-teal-accessible transition-colors shrink-0 shadow-subtle"
+              className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-brand text-white text-sm font-semibold hover:bg-brand-hover transition-colors shrink-0 shadow-subtle"
             >
               <span>Discuss Career &amp; Industry Connect</span>
               <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -345,11 +345,11 @@ export function EcosystemPage() {
       </section>
 
       {/* Pillar 3: Digital Learning & Intelligence */}
-      <section id="digital" className="py-18 sm:py-24 bg-white scroll-mt-36 border-b border-slate-200/80">
+      <section id="digital" className="py-18 sm:py-24 bg-white scroll-mt-48 border-b border-slate-200/80">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
             <div className="max-w-3xl">
-              <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-teal-accessible mb-2.5">
+              <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-brand mb-2.5">
                 <Cpu className="w-4 h-4" strokeWidth={1.75} aria-hidden="true" />
                 <span>Pillar 03 — Digital Learning &amp; Intelligence</span>
               </div>
@@ -364,7 +364,7 @@ export function EcosystemPage() {
             </div>
             <Link
               to="/contact?requirement=digital"
-              className="inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-navy text-white text-sm font-semibold hover:bg-teal-accessible transition-colors shrink-0 shadow-subtle"
+              className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-brand text-white text-sm font-semibold hover:bg-brand-hover transition-colors shrink-0 shadow-subtle"
             >
               <span>Discuss Digital Learning &amp; Intelligence</span>
               <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -397,7 +397,7 @@ export function EcosystemPage() {
             </div>
           </div>
 
-          <div className="rounded-xl bg-teal-tint border border-teal-accessible/20 px-6 py-5 flex items-start gap-3.5">
+          <div className="rounded-xl bg-brand-tint border border-brand/20 px-6 py-5 flex items-start gap-3.5">
             <VerifiedSeal variant="teal" size="md" className="mt-0.5" />
             <div>
               <h3 className="font-heading text-xs font-bold uppercase tracking-[0.14em] text-navy">
@@ -413,11 +413,11 @@ export function EcosystemPage() {
       </section>
 
       {/* Pillar 4: Institutional Growth & Innovation */}
-      <section id="growth" className="py-18 sm:py-24 bg-softgrey scroll-mt-36 border-b border-slate-200">
+      <section id="growth" className="py-18 sm:py-24 bg-softgrey scroll-mt-48 border-b border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
             <div className="max-w-3xl">
-              <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-teal-accessible mb-2.5">
+              <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-brand mb-2.5">
                 <TrendingUp className="w-4 h-4" strokeWidth={1.75} aria-hidden="true" />
                 <span>Pillar 04 — Institutional Growth &amp; Innovation</span>
               </div>
@@ -432,7 +432,7 @@ export function EcosystemPage() {
             </div>
             <Link
               to="/contact?requirement=growth"
-              className="inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-navy text-white text-sm font-semibold hover:bg-teal-accessible transition-colors shrink-0 shadow-subtle"
+              className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-brand text-white text-sm font-semibold hover:bg-brand-hover transition-colors shrink-0 shadow-subtle"
             >
               <span>Discuss Institutional Growth &amp; Innovation</span>
               <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -481,7 +481,7 @@ export function EcosystemPage() {
       </section>
 
       {/* WINSTEPS IMPACT Framework */}
-      <section id="impact" className="py-18 sm:py-24 bg-white scroll-mt-36 border-b border-slate-200/80">
+      <section id="impact" className="py-18 sm:py-24 bg-white scroll-mt-48 border-b border-slate-200/80">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
           <SectionHeading
             eyebrow="WINSTEPS IMPACT Framework"
@@ -494,7 +494,7 @@ export function EcosystemPage() {
           <Reveal>
             <div className="rounded-2xl bg-softgrey border border-slate-200 p-7 sm:p-9 flex flex-col lg:flex-row lg:items-center justify-between gap-6 shadow-subtle">
               <div className="max-w-3xl space-y-2.5">
-                <p className="text-xs font-semibold uppercase tracking-[0.14em] text-teal-accessible">
+                <p className="text-xs font-semibold uppercase tracking-[0.14em] text-brand">
                   Evidence-informed. Human-led. AI-enabled. Outcome-driven.
                 </p>
                 <h3 className="font-heading text-xl font-bold text-navy">
@@ -509,7 +509,7 @@ export function EcosystemPage() {
               </div>
               <Link
                 to="/contact?requirement=annual"
-                className="inline-flex items-center gap-2 px-5 py-3.5 rounded-lg bg-teal-accessible text-white text-sm font-semibold hover:bg-navy transition-colors shrink-0 shadow-subtle"
+                className="inline-flex items-center gap-2 px-5 py-3.5 rounded-full bg-brand text-white text-sm font-semibold hover:bg-brand-hover transition-colors shrink-0 shadow-subtle"
               >
                 <span>Explore a Customised Development Plan</span>
                 <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -520,7 +520,7 @@ export function EcosystemPage() {
       </section>
 
       {/* Partnership Models & Proposed Centres of Excellence */}
-      <section id="partnerships" className="py-18 sm:py-24 bg-softgrey scroll-mt-36 border-b border-slate-200">
+      <section id="partnerships" className="py-18 sm:py-24 bg-softgrey scroll-mt-48 border-b border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
           <SectionHeading
             eyebrow="Engagement Architecture"
@@ -530,7 +530,7 @@ export function EcosystemPage() {
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             <div className="rounded-2xl bg-white border border-slate-200 p-7 shadow-subtle">
-              <Layers className="w-6 h-6 text-teal-accessible mb-4" strokeWidth={1.75} aria-hidden="true" />
+              <Layers className="w-6 h-6 text-brand mb-4" strokeWidth={1.75} aria-hidden="true" />
               <h3 className="font-heading text-xl font-bold text-navy">
                 Strategic Institutional Partnerships
               </h3>
@@ -542,7 +542,7 @@ export function EcosystemPage() {
             </div>
 
             <div className="rounded-2xl bg-white border border-slate-200 p-7 shadow-subtle">
-              <Layers className="w-6 h-6 text-teal-accessible mb-4" strokeWidth={1.75} aria-hidden="true" />
+              <Layers className="w-6 h-6 text-brand mb-4" strokeWidth={1.75} aria-hidden="true" />
               <h3 className="font-heading text-xl font-bold text-navy">Focused Development Initiatives</h3>
               <p className="mt-3 text-sm text-charcoal/85 leading-relaxed">
                 Targeted interventions addressing specific competency gaps, faculty needs or academic
@@ -552,7 +552,7 @@ export function EcosystemPage() {
             </div>
 
             <div className="rounded-2xl bg-white border border-slate-200 p-7 shadow-subtle">
-              <Layers className="w-6 h-6 text-teal-accessible mb-4" strokeWidth={1.75} aria-hidden="true" />
+              <Layers className="w-6 h-6 text-brand mb-4" strokeWidth={1.75} aria-hidden="true" />
               <h3 className="font-heading text-xl font-bold text-navy">
                 Innovation &amp; Excellence Partnerships
               </h3>
@@ -567,7 +567,7 @@ export function EcosystemPage() {
           <div className="rounded-2xl bg-white border border-slate-200 p-7 sm:p-9 space-y-6 shadow-subtle">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
-                <p className="text-xs font-semibold uppercase tracking-[0.14em] text-teal-accessible">
+                <p className="text-xs font-semibold uppercase tracking-[0.14em] text-brand">
                   Proposed Engagement Models
                 </p>
                 <h3 className="font-heading text-2xl font-bold text-navy mt-1">
@@ -619,7 +619,7 @@ export function EcosystemPage() {
               </div>
               <Link
                 to="/contact?requirement=annual"
-                className="inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-navy text-white text-sm font-semibold hover:bg-teal-accessible transition-colors shrink-0 shadow-subtle"
+                className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-brand text-white text-sm font-semibold hover:bg-brand-hover transition-colors shrink-0 shadow-subtle"
               >
                 <span>Explore an Annual Institutional Partnership</span>
                 <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -632,16 +632,16 @@ export function EcosystemPage() {
       </section>
 
       {/* Technology Vision: WINSTEPS Intelligence */}
-      <section id="intelligence" className="py-18 sm:py-24 bg-white scroll-mt-36">
+      <section id="intelligence" className="py-18 sm:py-24 bg-white scroll-mt-48">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
           <div className="max-w-3xl space-y-4">
-            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-teal-accessible">
+            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-brand">
               Technology Vision — Concept Mockup
             </p>
             <h2 className="font-heading text-2xl sm:text-4xl font-bold text-navy">
               WINSTEPS Intelligence
             </h2>
-            <p className="font-heading text-lg font-semibold text-teal-accessible">
+            <p className="font-heading text-lg font-semibold text-brand">
               Connecting Learning. Understanding Progress. Enabling Success.
             </p>
             <p className="text-base text-charcoal/85 leading-[1.65]">
@@ -675,14 +675,14 @@ export function EcosystemPage() {
             <div className="flex flex-wrap items-center gap-3 shrink-0">
               <Link
                 to="/contact?requirement=digital"
-                className="inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-teal-accessible text-white text-sm font-semibold hover:bg-teal transition-colors"
+                className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-brand text-white text-sm font-semibold hover:bg-brand-hover transition-colors"
               >
                 <span>Discuss Your Technology Readiness</span>
                 <ArrowRight className="w-4 h-4" aria-hidden="true" />
               </Link>
               <Link
                 to="/contact"
-                className="inline-flex items-center gap-2 px-5 py-3 rounded-lg border border-white/30 text-white text-sm font-semibold hover:bg-white/10 transition-colors"
+                className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-[#0645ff] text-white text-sm font-semibold hover:bg-[#0537cc] active:bg-[#042ea8] transition-colors shadow-subtle"
               >
                 <span>Partner With Us</span>
               </Link>

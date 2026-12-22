@@ -11,7 +11,7 @@ export function TermsOfUsePage() {
         canonicalPath="/terms-of-use"
       />
 
-      <section className="bg-navy bg-institutional-grid text-white py-14 sm:py-18 border-b border-navy-light">
+      <section className="bg-navy bg-institutional-grid text-white pt-[116px] pb-14 sm:pt-[132px] sm:pb-16 md:pt-[168px] border-b border-navy-light">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-3">
           <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-teal">
             <VerifiedSeal variant="onDark" size="sm" />

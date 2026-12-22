@@ -185,7 +185,7 @@ export function ContactPage() {
       />
 
       {/* Hero */}
-      <section className="bg-navy bg-institutional-grid text-white py-16 sm:py-20 border-b border-navy-light">
+      <section className="bg-navy bg-institutional-grid text-white pt-[116px] pb-16 sm:pt-[136px] sm:pb-20 md:pt-[172px] lg:pt-[184px] border-b border-navy-light">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
             <div className="lg:col-span-7 space-y-5">
@@ -235,7 +235,7 @@ export function ContactPage() {
                   educator requirements, technology readiness and long-term institutional objectives.
                 </p>
                 <div className="pt-3 border-t border-slate-100">
-                  <h3 className="font-heading text-xs font-bold uppercase tracking-[0.14em] text-teal-accessible mb-4">
+                  <h3 className="font-heading text-xs font-bold uppercase tracking-[0.14em] text-brand mb-4">
                     What to Expect
                   </h3>
                   <ul className="space-y-3.5 text-sm text-charcoal/90">
@@ -263,24 +263,24 @@ export function ContactPage() {
                 <h2 className="font-heading text-xl font-bold text-navy">Connect With WINSTEPS</h2>
                 <div className="space-y-3.5 text-sm text-charcoal/90">
                   <div className="flex items-start gap-3">
-                    <Mail className="w-4 h-4 text-teal-accessible shrink-0 mt-1" aria-hidden="true" />
+                    <Mail className="w-4 h-4 text-brand shrink-0 mt-1" aria-hidden="true" />
                     <div>
                       <p className="font-semibold text-navy">General Enquiries</p>
                       <a
                         href={`mailto:${settings.contact_email || 'connect@winsteps.academy'}`}
-                        className="text-teal-accessible hover:underline break-all"
+                        className="text-brand hover:underline break-all"
                       >
                         {settings.contact_email || 'connect@winsteps.academy'}
                       </a>
                     </div>
                   </div>
                   <div className="flex items-start gap-3">
-                    <Mail className="w-4 h-4 text-teal-accessible shrink-0 mt-1" aria-hidden="true" />
+                    <Mail className="w-4 h-4 text-brand shrink-0 mt-1" aria-hidden="true" />
                     <div>
                       <p className="font-semibold text-navy">Institutional Partnerships</p>
                       <a
                         href={`mailto:${settings.partnership_email || 'partnerships@winsteps.academy'}`}
-                        className="text-teal-accessible hover:underline break-all"
+                        className="text-brand hover:underline break-all"
                       >
                         {settings.partnership_email || 'partnerships@winsteps.academy'}
                       </a>
@@ -288,7 +288,7 @@ export function ContactPage() {
                   </div>
                   {settings.official_phone && (
                     <div className="flex items-start gap-3">
-                      <Phone className="w-4 h-4 text-teal-accessible shrink-0 mt-1" aria-hidden="true" />
+                      <Phone className="w-4 h-4 text-brand shrink-0 mt-1" aria-hidden="true" />
                       <div>
                         <p className="font-semibold text-navy">Telephone</p>
                         <span>{settings.official_phone}</span>
@@ -297,7 +297,7 @@ export function ContactPage() {
                   )}
                   {settings.official_address && (
                     <div className="flex items-start gap-3">
-                      <MapPin className="w-4 h-4 text-teal-accessible shrink-0 mt-1" aria-hidden="true" />
+                      <MapPin className="w-4 h-4 text-brand shrink-0 mt-1" aria-hidden="true" />
                       <div>
                         <p className="font-semibold text-navy">Office Address</p>
                         <span>{settings.official_address}</span>
@@ -307,7 +307,7 @@ export function ContactPage() {
                 </div>
 
                 <div className="pt-3 border-t border-slate-100 flex items-center gap-2 text-xs text-charcoal/75">
-                  <Clock className="w-4 h-4 text-teal-accessible shrink-0" aria-hidden="true" />
+                  <Clock className="w-4 h-4 text-brand shrink-0" aria-hidden="true" />
                   <span>Target institutional response window: one business day.</span>
                 </div>
               </div>
@@ -327,7 +327,7 @@ export function ContactPage() {
                     target="_blank"
                     rel="noopener noreferrer"
                     download
-                    className="inline-flex items-center justify-center gap-2 w-full px-5 py-3.5 rounded-lg bg-teal-accessible text-white font-semibold text-sm hover:bg-teal transition-colors"
+                    className="inline-flex items-center justify-center gap-2 w-full px-5 py-3.5 rounded-full bg-brand text-white font-semibold text-sm hover:bg-brand-hover transition-colors"
                   >
                     <Download className="w-4 h-4" aria-hidden="true" />
                     <span>Download Institutional Partnership Brochure</span>
@@ -352,7 +352,7 @@ export function ContactPage() {
                 {confirmationMessage ? (
                   <div
                     role="status"
-                    className="mt-6 rounded-2xl bg-teal-tint border border-teal-accessible/30 p-7 space-y-4"
+                    className="mt-6 rounded-2xl bg-brand-tint border border-brand/25 p-7 space-y-4"
                   >
                     <div className="flex items-center gap-3 text-navy font-heading font-bold text-lg">
                       <VerifiedSeal variant="teal" size="lg" />
@@ -364,7 +364,7 @@ export function ContactPage() {
                     <button
                       type="button"
                       onClick={() => setConfirmationMessage('')}
-                      className="text-xs font-semibold text-teal-accessible hover:underline"
+                      className="text-xs font-semibold text-brand hover:underline"
                     >
                       Submit another institutional enquiry
                     </button>
@@ -408,7 +408,7 @@ export function ContactPage() {
                           value={formState.full_name}
                           onChange={(e) => setFormState({ ...formState, full_name: e.target.value })}
                           aria-invalid={Boolean(fieldErrors.full_name)}
-                          className="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm text-charcoal focus:border-teal-accessible"
+                          className="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm text-charcoal focus:border-brand"
                         />
                         {fieldErrors.full_name && (
                           <p className="mt-1 text-xs text-rose-700">{fieldErrors.full_name}</p>
@@ -428,7 +428,7 @@ export function ContactPage() {
                           value={formState.designation}
                           onChange={(e) => setFormState({ ...formState, designation: e.target.value })}
                           aria-invalid={Boolean(fieldErrors.designation)}
-                          className="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm text-charcoal focus:border-teal-accessible"
+                          className="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm text-charcoal focus:border-brand"
                         />
                         {fieldErrors.designation && (
                           <p className="mt-1 text-xs text-rose-700">{fieldErrors.designation}</p>
@@ -452,7 +452,7 @@ export function ContactPage() {
                           value={formState.institution_name}
                           onChange={(e) => setFormState({ ...formState, institution_name: e.target.value })}
                           aria-invalid={Boolean(fieldErrors.institution_name)}
-                          className="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm text-charcoal focus:border-teal-accessible"
+                          className="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm text-charcoal focus:border-brand"
                         />
                         {fieldErrors.institution_name && (
                           <p className="mt-1 text-xs text-rose-700">{fieldErrors.institution_name}</p>
@@ -473,7 +473,7 @@ export function ContactPage() {
                           value={formState.institution_type}
                           onChange={(e) => setFormState({ ...formState, institution_type: e.target.value })}
                           aria-invalid={Boolean(fieldErrors.institution_type)}
-                          className="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm text-charcoal bg-white focus:border-teal-accessible"
+                          className="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm text-charcoal bg-white focus:border-brand"
                         >
                           <option value="">Select institution type</option>
                           {INSTITUTION_TYPES.map((type) => (
@@ -504,7 +504,7 @@ export function ContactPage() {
                           value={formState.official_email}
                           onChange={(e) => setFormState({ ...formState, official_email: e.target.value })}
                           aria-invalid={Boolean(fieldErrors.official_email)}
-                          className="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm text-charcoal focus:border-teal-accessible"
+                          className="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm text-charcoal focus:border-brand"
                         />
                         {fieldErrors.official_email && (
                           <p className="mt-1 text-xs text-rose-700">{fieldErrors.official_email}</p>
@@ -527,7 +527,7 @@ export function ContactPage() {
                             setFormState({ ...formState, primary_requirement: e.target.value })
                           }
                           aria-invalid={Boolean(fieldErrors.primary_requirement)}
-                          className="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm text-charcoal bg-white focus:border-teal-accessible"
+                          className="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm text-charcoal bg-white focus:border-brand"
                         >
                           <option value="">Select primary requirement</option>
                           {REQUIREMENT_OPTIONS.map((opt) => (
@@ -556,7 +556,7 @@ export function ContactPage() {
                           type="tel"
                           value={formState.contact_number}
                           onChange={(e) => setFormState({ ...formState, contact_number: e.target.value })}
-                          className="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm text-charcoal focus:border-teal-accessible"
+                          className="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm text-charcoal focus:border-brand"
                         />
                       </div>
 
@@ -570,7 +570,7 @@ export function ContactPage() {
                           type="text"
                           value={formState.city_state}
                           onChange={(e) => setFormState({ ...formState, city_state: e.target.value })}
-                          className="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm text-charcoal focus:border-teal-accessible"
+                          className="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm text-charcoal focus:border-brand"
                         />
                       </div>
 
@@ -588,7 +588,7 @@ export function ContactPage() {
                           placeholder="e.g., Academic Year 2027-28"
                           value={formState.preferred_term}
                           onChange={(e) => setFormState({ ...formState, preferred_term: e.target.value })}
-                          className="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm text-charcoal focus:border-teal-accessible"
+                          className="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm text-charcoal focus:border-brand"
                         />
                       </div>
                     </div>
@@ -607,7 +607,7 @@ export function ContactPage() {
                         placeholder="Share institutional priorities, learner cohort stages or preferred discovery session timings."
                         value={formState.additional_info}
                         onChange={(e) => setFormState({ ...formState, additional_info: e.target.value })}
-                        className="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm text-charcoal focus:border-teal-accessible"
+                        className="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm text-charcoal focus:border-brand"
                       />
                     </div>
 
@@ -622,13 +622,13 @@ export function ContactPage() {
                             setFormState({ ...formState, consent_accepted: e.target.checked })
                           }
                           aria-invalid={Boolean(fieldErrors.consent_accepted)}
-                          className="mt-1 h-4 w-4 rounded border-slate-300 text-teal-accessible focus:ring-teal-accessible"
+                          className="mt-1 h-4 w-4 rounded border-slate-300 text-brand focus:ring-brand"
                         />
                         <span className="text-sm text-charcoal/90 leading-relaxed">
                           I agree to be contacted regarding this enquiry and acknowledge the{' '}
                           <Link
                             to="/privacy-policy"
-                            className="text-teal-accessible font-semibold underline underline-offset-2"
+                            className="text-brand font-semibold underline underline-offset-2"
                           >
                             Privacy Policy
                           </Link>
@@ -644,7 +644,7 @@ export function ContactPage() {
                       <button
                         type="submit"
                         disabled={submitting}
-                        className="inline-flex items-center justify-center gap-2 w-full sm:w-auto px-7 py-3.5 rounded-lg bg-navy text-white font-semibold text-sm sm:text-base hover:bg-teal-accessible disabled:opacity-60 transition-colors shadow-subtle"
+                        className="inline-flex items-center justify-center gap-2 w-full sm:w-auto px-7 py-3.5 rounded-full bg-brand text-white font-semibold text-sm sm:text-base hover:bg-brand-hover disabled:opacity-60 transition-colors shadow-subtle"
                       >
                         <Send className="w-4 h-4" aria-hidden="true" />
                         <span>

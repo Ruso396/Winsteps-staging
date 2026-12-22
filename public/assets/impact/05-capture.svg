@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 92" fill="none">
+  <!-- 05 C — Capture: dark navy-blue #0c1d4d wordmark + precision frame accent -->
+  <g transform="translate(18, 20)">
+    <path d="M4 17 V7 C4 4.8 5.8 3 8 3 H18" stroke="#0c1d4d" stroke-width="4.5" stroke-linecap="round" />
+    <path d="M36 3 H46 C48.2 3 50 4.8 50 7 V17" stroke="#0c1d4d" stroke-width="4.5" stroke-linecap="round" />
+    <path d="M50 37 V47 C50 49.2 48.2 51 46 51 H36" stroke="#0c1d4d" stroke-width="4.5" stroke-linecap="round" />
+    <path d="M18 51 H8 C5.8 51 4 49.2 4 47 V37" stroke="#0c1d4d" stroke-width="4.5" stroke-linecap="round" />
+    <rect x="17" y="17" width="20" height="20" rx="5" fill="#0c1d4d" />
+    <circle cx="27" cy="27" r="4" fill="#60a5fa" />
+  </g>
+  <text x="86" y="40" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="11" font-weight="700" letter-spacing="2.2" fill="#0c1d4d">05 · C</text>
+  <text x="86" y="69" font-family="Manrope, Inter, system-ui, sans-serif" font-size="27" font-weight="800" letter-spacing="2.2" fill="#0c1d4d">CAPTURE</text>
+</svg>

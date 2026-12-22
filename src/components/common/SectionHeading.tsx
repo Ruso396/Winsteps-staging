@@ -23,13 +23,13 @@ export function SectionHeading({
         <div className={`flex items-center gap-2.5 mb-3.5 ${eyebrowContainer}`}>
           <span
             className={`inline-block w-5 h-[2px] rounded-full ${
-              dark ? 'bg-teal' : 'bg-teal-accessible'
+              dark ? 'bg-sky-300' : 'bg-brand'
             }`}
             aria-hidden="true"
           />
           <p
             className={`text-xs font-semibold uppercase tracking-[0.16em] ${
-              dark ? 'text-teal' : 'text-teal-accessible'
+              dark ? 'text-sky-300' : 'text-brand'
             }`}
           >
             {eyebrow}

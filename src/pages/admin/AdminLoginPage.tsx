@@ -46,7 +46,7 @@ export function AdminLoginPage() {
       <div className="max-w-md w-full mx-auto space-y-6">
         <div className="text-center">
           <div className="inline-flex justify-center">
-            <BrandMark className="w-12 h-12 shadow-card" />
+            <BrandMark className="h-16 sm:h-20 w-auto mx-auto" />
           </div>
           <h1 className="mt-4 font-heading text-2xl font-bold text-navy">WINSTEPS Admin CMS</h1>
           <p className="mt-1 text-sm text-charcoal/80">
@@ -78,7 +78,7 @@ export function AdminLoginPage() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="admin@winsteps.academy"
-                className="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm text-charcoal focus:border-teal-accessible"
+                className="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm text-charcoal focus:border-brand"
               />
             </div>
 
@@ -93,14 +93,14 @@ export function AdminLoginPage() {
                 autoComplete="current-password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                className="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm text-charcoal focus:border-teal-accessible"
+                className="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm text-charcoal focus:border-brand"
               />
             </div>
 
             <button
               type="submit"
               disabled={loading}
-              className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-lg bg-navy text-white font-semibold text-sm hover:bg-teal-accessible disabled:opacity-60 transition-colors"
+              className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-lg bg-brand text-white font-semibold text-sm hover:bg-brand-hover disabled:opacity-60 transition-colors"
             >
               <Lock className="w-4 h-4" aria-hidden="true" />
               <span>{loading ? 'Signing In...' : 'Sign In to CMS'}</span>
@@ -111,7 +111,7 @@ export function AdminLoginPage() {
         <div className="text-center">
           <Link
             to="/"
-            className="inline-flex items-center gap-1.5 text-xs font-medium text-teal-accessible hover:underline"
+            className="inline-flex items-center gap-1.5 text-xs font-medium text-brand hover:underline"
           >
             <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
             <span>Return to Public Website</span>

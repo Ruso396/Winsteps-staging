@@ -23,7 +23,7 @@
   input:focus-visible,
   select:focus-visible,
   textarea:focus-visible {
-    outline: 2px solid #0F6E7B;
+    outline: 2px solid #0645ff;
     outline-offset: 2px;
   }
 }
@@ -41,6 +41,19 @@
     linear-gradient(to right, rgba(16, 38, 62, 0.035) 1px, transparent 1px),
     linear-gradient(to bottom, rgba(16, 38, 62, 0.035) 1px, transparent 1px);
   background-size: 48px 48px;
+}
+
+/* Soft pale sky-blue / softgrey to white hero canvas */
+.bg-hero-canvas {
+  background:
+    radial-gradient(ellipse 68% 72% at 6% 10%, rgba(6, 69, 255, 0.06) 0%, rgba(244, 247, 250, 0.72) 48%, rgba(255, 255, 255, 0) 100%),
+    linear-gradient(135deg, #EAF1F8 0%, #F4F7FA 36%, #FFFFFF 76%);
+}
+
+/* Crisp subtle dotted grid ("kutty dots") for hero image framing */
+.bg-hero-dots {
+  background-image: radial-gradient(circle, rgba(6, 69, 255, 0.16) 1.5px, transparent 1.75px);
+  background-size: 16px 16px;
 }
 
 /* Hardware-accelerated subtle scroll reveal */

@@ -24,93 +24,89 @@ export function Header() {
   }, [mobileOpen]);
 
   return (
-    <header className="sticky top-0 z-40">
-      <a href="#main-content" className="skip-link">
+    <header className="fixed top-0 inset-x-0 z-40 bg-transparent shadow-none pointer-events-none">
+      <a href="#main-content" className="skip-link pointer-events-auto">
         Skip to main content
       </a>
 
-      {/* Institutional Utility Strip (Desktop/Tablet) */}
-      <div className="hidden md:block bg-navy text-slate-300 border-b border-white/10">
+      {/* Top Blue Utility Strip (Desktop/Tablet) */}
+      <div className="hidden md:block bg-[#0645ff] text-white pointer-events-auto">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-9 flex items-center justify-between text-[11px] tracking-wide">
           <div className="flex items-center gap-3">
-            <span className="font-semibold text-white">An initiative of RK INFOWORK</span>
-            <span className="text-white/30" aria-hidden="true">
+            <span className="font-semibold text-white">
+              An initiative of RK INFOWORK
+            </span>
+            <span className="text-white/40" aria-hidden="true">
               |
             </span>
-            <span>School &amp; Higher Education Institutional Partnerships</span>
+            <span className="text-blue-100">
+              School &amp; Higher Education Institutional Partnerships
+            </span>
           </div>
           <a
             href="mailto:partnerships@winsteps.academy"
-            className="inline-flex items-center gap-1.5 text-slate-200 hover:text-white transition-colors"
+            className="inline-flex items-center gap-1.5 text-white hover:text-blue-100 transition-colors"
           >
-            <Mail className="w-3.5 h-3.5 text-teal" aria-hidden="true" />
+            <Mail className="w-3.5 h-3.5 text-white" aria-hidden="true" />
             <span>partnerships@winsteps.academy</span>
           </a>
         </div>
       </div>
 
-      {/* Primary Sticky Navigation Bar */}
-      <div className="bg-white/95 backdrop-blur-md border-b border-slate-200/90 shadow-subtle">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between h-16 sm:h-[76px]">
+      {/* Floating Rounded Main Header — No white background strip around it */}
+      <div className="w-full bg-transparent px-3 sm:px-6 lg:px-8 pt-3 pb-0">
+        <div className="max-w-7xl mx-auto">
+          <div className="pointer-events-auto bg-white/95 backdrop-blur-md border border-[#0645ff]/15 rounded-full shadow-[0_8px_30px_rgba(6,69,255,0.08)] px-4 sm:px-6 h-16 sm:h-[72px] flex items-center justify-between transition-all">
             {/* Brand Lockup */}
             <Link
               to="/"
-              className="flex items-center gap-3.5 group"
+              className="flex items-center gap-3 group shrink-0"
               aria-label="WINSTEPS Home"
               onClick={() => setMobileOpen(false)}
             >
-              <BrandMark className="w-9 h-9 sm:w-10 sm:h-10 transition-transform duration-200 group-hover:-translate-y-0.5" />
-              <div className="flex items-center gap-3">
-                <span className="font-heading font-extrabold text-lg sm:text-[1.3rem] tracking-tight text-navy">
-                  WINSTEPS
-                </span>
-                <span className="hidden lg:inline-block h-5 w-px bg-slate-200" aria-hidden="true" />
-                <span className="hidden lg:inline-block text-[11px] font-semibold uppercase tracking-[0.12em] text-teal-accessible">
-                  Institutional Success Partner
-                </span>
-              </div>
+              <BrandMark className="h-8 sm:h-10 w-auto object-contain transition-transform duration-200 group-hover:-translate-y-0.5" />
+              <span className="sr-only">WINSTEPS</span>
+              <span
+                className="hidden xl:inline-block h-6 w-px bg-slate-200"
+                aria-hidden="true"
+              />
+              <span className="hidden xl:inline-block text-[11px] font-semibold uppercase tracking-[0.12em] text-[#0645ff]">
+                Institutional Success Partner
+              </span>
             </Link>
 
-            {/* Desktop Navigation */}
-            <nav className="hidden md:flex items-center gap-8" aria-label="Main navigation">
+            {/* Desktop Navigation (Pill Track) */}
+            <nav
+              className="hidden md:flex items-center gap-1 bg-slate-50/90 border border-slate-200/70 rounded-full p-1"
+              aria-label="Main navigation"
+            >
               {NAV_LINKS.map((item) => (
                 <NavLink
                   key={item.to}
                   to={item.to}
                   end={item.to === '/'}
                   className={({ isActive }) =>
-                    `relative py-2 text-sm font-medium transition-colors ${
+                    `px-4 py-2 rounded-full text-sm transition-all duration-200 ${
                       isActive
-                        ? 'text-navy font-semibold'
-                        : 'text-charcoal/80 hover:text-navy'
+                        ? 'bg-[#0645ff] text-white font-semibold shadow-sm'
+                        : 'text-slate-700 hover:text-[#0645ff] hover:bg-white font-medium'
                     }`
                   }
                 >
-                  {({ isActive }) => (
-                    <>
-                      <span>{item.label}</span>
-                      <span
-                        className={`absolute left-0 right-0 -bottom-[1px] h-[2px] rounded-full bg-teal-accessible transition-transform duration-200 origin-left ${
-                          isActive ? 'scale-x-100' : 'scale-x-0'
-                        }`}
-                        aria-hidden="true"
-                      />
-                    </>
-                  )}
+                  {item.label}
                 </NavLink>
               ))}
             </nav>
 
             {/* Persistent Desktop CTA + Mobile Menu Toggle */}
-            <div className="flex items-center gap-3">
+            <div className="flex items-center gap-2.5">
               <Link
                 to="/contact"
-                className="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-navy text-white text-sm font-semibold hover:bg-teal-accessible transition-colors shadow-subtle group"
+                className="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#0645ff] text-white text-sm font-semibold hover:bg-[#0537cc] active:bg-[#042ea8] transition-all shadow-[0_4px_14px_rgba(6,69,255,0.28)] group"
               >
                 <span>Partner With Us</span>
                 <ArrowUpRight
-                  className="w-4 h-4 text-teal group-hover:text-white transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                  className="w-4 h-4 text-white transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                   aria-hidden="true"
                 />
               </Link>
@@ -118,12 +114,18 @@ export function Header() {
               <button
                 type="button"
                 onClick={() => setMobileOpen((prev) => !prev)}
-                className="md:hidden inline-flex items-center justify-center p-2.5 rounded-lg border border-slate-200 text-navy hover:bg-softgrey transition-colors"
+                className="md:hidden inline-flex items-center justify-center p-2.5 rounded-full border border-[#0645ff]/20 text-[#0645ff] bg-blue-50/60 hover:bg-blue-50 transition-colors"
                 aria-expanded={mobileOpen}
                 aria-controls="mobile-nav"
-                aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
+                aria-label={
+                  mobileOpen ? 'Close navigation menu' : 'Open navigation menu'
+                }
               >
-                {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+                {mobileOpen ? (
+                  <X className="w-5 h-5" />
+                ) : (
+                  <Menu className="w-5 h-5" />
+                )}
               </button>
             </div>
           </div>
@@ -134,7 +136,7 @@ export function Header() {
       {mobileOpen && (
         <div
           id="mobile-nav"
-          className="md:hidden border-b border-slate-200 bg-white shadow-card"
+          className="pointer-events-auto md:hidden mx-3 mt-2 rounded-3xl border border-[#0645ff]/15 bg-white shadow-[0_12px_36px_rgba(6,69,255,0.12)] overflow-hidden"
         >
           <nav className="px-4 py-5 space-y-1.5" aria-label="Mobile navigation">
             {NAV_LINKS.map((item) => (
@@ -144,15 +146,18 @@ export function Header() {
                 end={item.to === '/'}
                 onClick={() => setMobileOpen(false)}
                 className={({ isActive }) =>
-                  `flex items-center justify-between px-3.5 py-3 rounded-xl text-base font-medium transition-colors ${
+                  `flex items-center justify-between px-4 py-3 rounded-2xl text-base font-medium transition-colors ${
                     isActive
-                      ? 'bg-teal-soft text-navy font-semibold border border-teal-accessible/20'
-                      : 'text-charcoal hover:bg-softgrey'
+                      ? 'bg-blue-50 text-[#0645ff] font-semibold border border-[#0645ff]/20'
+                      : 'text-slate-700 hover:bg-slate-50 hover:text-[#0645ff]'
                   }`
                 }
               >
                 <span>{item.label}</span>
-                <ArrowUpRight className="w-4 h-4 text-teal-accessible" aria-hidden="true" />
+                <ArrowUpRight
+                  className="w-4 h-4 text-[#0645ff]"
+                  aria-hidden="true"
+                />
               </NavLink>
             ))}
 
@@ -160,12 +165,12 @@ export function Header() {
               <Link
                 to="/contact"
                 onClick={() => setMobileOpen(false)}
-                className="flex items-center justify-center gap-2 w-full px-4 py-3.5 rounded-xl bg-navy text-white text-sm font-semibold hover:bg-teal-accessible transition-colors"
+                className="flex items-center justify-center gap-2 w-full px-4 py-3.5 rounded-full bg-[#0645ff] text-white text-sm font-semibold hover:bg-[#0537cc] active:bg-[#042ea8] transition-colors shadow-[0_4px_14px_rgba(6,69,255,0.28)]"
               >
                 <span>Partner With Us</span>
                 <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
               </Link>
-              <p className="text-[11px] text-center text-charcoal/70">
+              <p className="text-[11px] text-center text-slate-500">
                 An initiative of RK INFOWORK
               </p>
             </div>

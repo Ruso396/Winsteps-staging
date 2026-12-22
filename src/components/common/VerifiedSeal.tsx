@@ -20,8 +20,8 @@ export function VerifiedSeal({
     variant === 'navy'
       ? '#10263E'
       : variant === 'onDark'
-        ? '#168B9B'
-        : '#0F6E7B';
+        ? '#0645ff'
+        : '#0645ff';
 
   const checkColor = '#FFFFFF';
 

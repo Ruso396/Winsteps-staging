@@ -9,6 +9,13 @@ export default {
           dark: '#0A192A',
           light: '#1A3A5C',
         },
+        brand: {
+          DEFAULT: '#0645ff',
+          hover: '#0537cc',
+          active: '#042ea8',
+          soft: '#EBF0FF',
+          tint: '#F4F7FF',
+        },
         teal: {
           DEFAULT: '#168B9B',
           accessible: '#0F6E7B',

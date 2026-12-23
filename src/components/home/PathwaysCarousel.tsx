@@ -101,7 +101,7 @@ export function PathwaysCarousel({ schoolCard, higherEdCard }: PathwaysCarouselP
       onKeyDown={handleKeyDown}
       className="relative w-full bg-white border-b border-slate-200/80 overflow-hidden"
     >
-      {/* Full-Bleed Layered #0645ff Curved Wave Canopy (Desktop edge-to-edge) */}
+      {/* Full-Bleed Layered #042ea8 Curved Wave Canopy (Desktop edge-to-edge) */}
       <svg
         viewBox="0 0 1440 720"
         preserveAspectRatio="none"
@@ -110,12 +110,12 @@ export function PathwaysCarousel({ schoolCard, higherEdCard }: PathwaysCarouselP
       >
         <defs>
           <linearGradient id="pathwayFullWaveDeep" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#042ea8" />
-            <stop offset="55%" stopColor="#0537cc" />
-            <stop offset="100%" stopColor="#0645ff" />
+            <stop offset="0%" stopColor="#02195c" />
+            <stop offset="55%" stopColor="#032380" />
+            <stop offset="100%" stopColor="#042ea8" />
           </linearGradient>
           <linearGradient id="pathwayFullWaveMid" x1="0%" y1="0%" x2="100%" y2="85%">
-            <stop offset="0%" stopColor="#0645ff" stopOpacity="0.92" />
+            <stop offset="0%" stopColor="#042ea8" stopOpacity="0.92" />
             <stop offset="100%" stopColor="#3b82f6" stopOpacity="0.72" />
           </linearGradient>
         </defs>
@@ -130,7 +130,7 @@ export function PathwaysCarousel({ schoolCard, higherEdCard }: PathwaysCarouselP
           d="M610 0 C820 145, 1020 75, 1190 250 C1305 365, 1375 445, 1440 510 L1440 0 Z"
           fill="url(#pathwayFullWaveMid)"
         />
-        {/* Deep rich #0645ff -> #042ea8 crest */}
+        {/* Deep rich #042ea8 -> #02195c crest */}
         <path
           d="M720 0 C915 120, 1090 50, 1245 215 C1345 318, 1395 385, 1440 440 L1440 0 Z"
           fill="url(#pathwayFullWaveDeep)"
@@ -151,12 +151,12 @@ export function PathwaysCarousel({ schoolCard, higherEdCard }: PathwaysCarouselP
         />
         <path
           d="M0 0 L800 0 L800 92 C620 132, 410 38, 200 84 C95 106, 35 72, 0 54 Z"
-          fill="#0645ff"
+          fill="#042ea8"
           fillOpacity="0.9"
         />
         <path
           d="M0 0 L800 0 L800 62 C600 98, 390 20, 180 58 C80 78, 25 48, 0 34 Z"
-          fill="#042ea8"
+          fill="#02195c"
         />
       </svg>
 
@@ -187,7 +187,7 @@ export function PathwaysCarousel({ schoolCard, higherEdCard }: PathwaysCarouselP
           />
           <Link
             to="/contact"
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white text-[#0645ff] border border-[#0645ff]/20 hover:bg-blue-50 text-sm font-semibold transition-colors shadow-subtle shrink-0 self-start md:self-auto"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white text-[#042ea8] border border-[#042ea8]/25 hover:border-[#032380] hover:bg-[#EBF0FF] hover:text-[#032380] hover:shadow-[0_6px_20px_rgba(4,46,168,0.16)] active:border-[#02195c] active:bg-[#dbeafe] active:text-[#02195c] text-sm font-semibold transition-all duration-200 shadow-subtle shrink-0 self-start md:self-auto"
           >
             <span>Discuss Your Institutional Priorities</span>
             <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -199,7 +199,7 @@ export function PathwaysCarousel({ schoolCard, higherEdCard }: PathwaysCarouselP
           <div
             role="tablist"
             aria-label="Select institutional pathway"
-            className="inline-flex items-center gap-1 rounded-full bg-white border border-[#0645ff]/20 p-1 shadow-subtle"
+            className="inline-flex items-center gap-1 rounded-full bg-white border border-[#042ea8]/20 p-1 shadow-subtle"
           >
             {slides.map((slide, idx) => {
               const TabIcon = slide.icon;
@@ -215,8 +215,8 @@ export function PathwaysCarousel({ schoolCard, higherEdCard }: PathwaysCarouselP
                   onClick={() => setActiveIndex(idx)}
                   className={`inline-flex items-center gap-2 px-4 sm:px-5 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all duration-200 ${
                     isActive
-                      ? 'bg-[#0645ff] text-white shadow-[0_6px_16px_-4px_rgba(6,69,255,0.45)]'
-                      : 'text-slate-700 hover:text-[#0645ff] hover:bg-slate-50'
+                      ? 'bg-[#042ea8] hover:bg-[#032380] hover:shadow-[0_8px_24px_rgba(4,46,168,0.32)] active:bg-[#02195c] text-white shadow-[0_6px_16px_-4px_rgba(4,46,168,0.45)]'
+                      : 'text-slate-700 hover:text-[#032380] hover:bg-[#032380]/[0.07]'
                   }`}
                 >
                   <TabIcon className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" aria-hidden="true" />
@@ -264,7 +264,7 @@ export function PathwaysCarousel({ schoolCard, higherEdCard }: PathwaysCarouselP
                     <div className="lg:col-span-6 space-y-6">
                       <div className="space-y-3.5">
                         {/* High-contrast solid white pill badge — crisp legibility anywhere over white or wave */}
-                        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white text-[#0645ff] border border-[#0645ff]/25 shadow-sm text-[11px] sm:text-xs font-bold uppercase tracking-[0.14em]">
+                        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white text-[#042ea8] border border-[#042ea8]/25 shadow-sm text-[11px] sm:text-xs font-bold uppercase tracking-[0.14em]">
                           <EyebrowIcon className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                           <span>{slide.eyebrow}</span>
                         </div>
@@ -284,11 +284,11 @@ export function PathwaysCarousel({ schoolCard, higherEdCard }: PathwaysCarouselP
                           const ItemIcon = item.icon;
                           return (
                             <div key={item.label} className="flex items-center gap-3 min-w-0">
-                              <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-gradient-to-br from-[#0645ff] to-[#0537cc] text-white flex items-center justify-center shrink-0 shadow-[0_8px_18px_-4px_rgba(6,69,255,0.42)]">
+                              <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-gradient-to-br from-[#042ea8] to-[#032380] text-white flex items-center justify-center shrink-0 shadow-[0_8px_18px_-4px_rgba(4,46,168,0.42)]">
                                 <ItemIcon className="w-4 h-4 sm:w-5 sm:h-5" strokeWidth={1.85} aria-hidden="true" />
                               </div>
                               <span
-                                className="hidden sm:block w-4 border-b border-dotted border-[#0645ff]/40 shrink-0"
+                                className="hidden sm:block w-4 border-b border-dotted border-[#042ea8]/40 shrink-0"
                                 aria-hidden="true"
                               />
                               <span className="font-heading text-sm font-bold text-[#10263E] leading-snug">
@@ -304,7 +304,7 @@ export function PathwaysCarousel({ schoolCard, higherEdCard }: PathwaysCarouselP
                         <Link
                           to={slide.ctaHref}
                           tabIndex={isCurrent ? undefined : -1}
-                          className="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-[#0645ff] text-white text-sm sm:text-base font-semibold hover:bg-[#0537cc] active:bg-[#042ea8] transition-all duration-200 shadow-[0_10px_24px_-8px_rgba(6,69,255,0.45)] hover:-translate-y-0.5 group"
+                          className="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-[#042ea8] text-white text-sm sm:text-base font-semibold hover:bg-[#032380] active:bg-[#02195c] transition-all duration-200 shadow-[0_4px_14px_rgba(4,46,168,0.28)] hover:shadow-[0_8px_24px_rgba(4,46,168,0.32)] hover:-translate-y-0.5 group"
                         >
                           <span>{slide.ctaLabel}</span>
                           <ArrowRight
@@ -319,7 +319,7 @@ export function PathwaysCarousel({ schoolCard, higherEdCard }: PathwaysCarouselP
                     <div className="lg:col-span-6 relative">
                       <div className="relative max-w-[560px] mx-auto lg:ml-auto lg:mr-0">
                         <div
-                          className="pointer-events-none absolute -inset-x-4 -bottom-5 h-16 rounded-[100%] bg-[#0645ff]/20 blur-xl"
+                          className="pointer-events-none absolute -inset-x-4 -bottom-5 h-16 rounded-[100%] bg-[#042ea8]/20 blur-xl"
                           aria-hidden="true"
                         />
                         <div className="relative rounded-2xl sm:rounded-3xl overflow-hidden bg-slate-100 shadow-[0_24px_56px_-16px_rgba(16,38,62,0.3)] ring-4 ring-white/95">

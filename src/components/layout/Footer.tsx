@@ -39,7 +39,7 @@ export function Footer({ settings }: FooterProps) {
             <div className="pt-1">
               <Link
                 to="/contact"
-                className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-[#0645ff] text-sm font-semibold text-white hover:bg-[#0537cc] active:bg-[#042ea8] transition-colors shadow-subtle"
+                className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-[#042ea8] text-sm font-semibold text-white hover:bg-[#032380] active:bg-[#02195c] transition-colors shadow-subtle"
               >
                 <span>Request an Institutional Discovery Session</span>
                 <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
@@ -149,7 +149,7 @@ export function Footer({ settings }: FooterProps) {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="LinkedIn"
-                  className="inline-flex items-center justify-center w-10 h-10 rounded-full bg-neutral-800 hover:bg-[#0645ff] text-white transition-colors"
+                  className="inline-flex items-center justify-center w-10 h-10 rounded-full bg-neutral-800 hover:bg-[#042ea8] text-white transition-colors"
                 >
                   <Linkedin className="w-4 h-4" aria-hidden="true" />
                 </a>

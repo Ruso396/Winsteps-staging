@@ -200,9 +200,9 @@ export function HomePage() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-12 xl:gap-16 items-center">
             {/* Left Column: Editorial Content */}
             <div className="lg:col-span-6 space-y-6 relative z-10">
-              <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white/90 border border-[#0645ff]/20 shadow-subtle">
+              <div className="group inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white/95 border border-[#042ea8]/25 hover:border-[#032380] hover:bg-[#032380]/[0.05] shadow-subtle transition-all duration-200">
                 <VerifiedSeal variant="teal" size="sm" />
-                <p className="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.16em] text-[#0645ff]">
+                <p className="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.16em] text-[#042ea8] group-hover:text-[#032380] transition-colors duration-200">
                   {heroBanner?.eyebrow || 'YOUR INSTITUTIONAL SUCCESS PARTNER'}
                 </p>
               </div>
@@ -219,7 +219,7 @@ export function HomePage() {
               <div className="flex flex-wrap items-center gap-3.5 sm:gap-4 pt-2">
                 <Link
                   to={heroBanner?.cta_link || '/contact'}
-                  className="inline-flex items-center gap-2.5 px-7 sm:px-8 py-3.5 rounded-full bg-[#0645ff] text-white font-semibold text-sm sm:text-base hover:bg-[#0537cc] active:bg-[#042ea8] transition-all duration-200 shadow-card hover:shadow-elevated hover:-translate-y-0.5 group"
+                  className="inline-flex items-center gap-2.5 px-7 sm:px-8 py-3.5 rounded-full bg-[#042ea8] text-white font-semibold text-sm sm:text-base hover:bg-[#032380] active:bg-[#02195c] transition-all duration-200 shadow-[0_4px_14px_rgba(4,46,168,0.28)] hover:shadow-[0_8px_24px_rgba(4,46,168,0.32)] hover:-translate-y-0.5 group"
                 >
                   <span>{heroBanner?.cta_label || 'Partner With Us'}</span>
                   <ArrowUpRight
@@ -229,7 +229,7 @@ export function HomePage() {
                 </Link>
                 <Link
                   to="/ecosystem"
-                  className="inline-flex items-center gap-2 px-6 sm:px-7 py-3.5 rounded-full border border-slate-300/90 bg-white/85 text-navy font-semibold text-sm sm:text-base hover:border-[#0645ff] hover:text-[#0645ff] hover:bg-white transition-all duration-200"
+                  className="inline-flex items-center gap-2 px-6 sm:px-7 py-3.5 rounded-full border border-[#042ea8]/25 bg-white/90 text-navy font-semibold text-sm sm:text-base hover:border-[#032380] hover:bg-[#032380]/[0.07] hover:text-[#032380] hover:shadow-[0_6px_20px_rgba(4,46,168,0.14)] active:border-[#02195c] active:bg-[#02195c]/[0.12] active:text-[#02195c] transition-all duration-200"
                 >
                   <span>Explore Our Ecosystem</span>
                   <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -250,7 +250,7 @@ export function HomePage() {
               </div>
             </div>
 
-            {/* Right Column: Framed Hero Image + #0645ff Decorative Accents */}
+            {/* Right Column: Framed Hero Image + #042ea8 Decorative Accents */}
             <div className="lg:col-span-6 relative z-10">
               <div className="w-full max-w-[600px] mx-auto lg:ml-auto lg:mr-0">
                 <div className="relative pr-2.5 pb-2.5 sm:pr-3.5 sm:pb-3.5">
@@ -266,12 +266,12 @@ export function HomePage() {
                   />
                   {/* Decorative circular ring peeking behind top-right corner */}
                   <div
-                    className="pointer-events-none absolute -top-5 -right-3 sm:-top-8 sm:-right-6 lg:-top-9 lg:-right-8 w-24 h-24 sm:w-32 sm:h-32 lg:w-36 lg:h-36 rounded-full border-[10px] sm:border-[14px] lg:border-[16px] border-[#0645ff]/20"
+                    className="pointer-events-none absolute -top-5 -right-3 sm:-top-8 sm:-right-6 lg:-top-9 lg:-right-8 w-24 h-24 sm:w-32 sm:h-32 lg:w-36 lg:h-36 rounded-full border-[10px] sm:border-[14px] lg:border-[16px] border-[#042ea8]/20 transition-colors duration-200"
                     aria-hidden="true"
                   />
-                  {/* Offset solid #0645ff backing layer peeking behind bottom-right edges */}
+                  {/* Offset solid #042ea8 backing layer peeking behind bottom-right edges */}
                   <div
-                    className="pointer-events-none absolute top-6 sm:top-9 left-4 sm:left-6 right-0 bottom-0 rounded-[24px] sm:rounded-[28px] bg-[#0645ff] shadow-card"
+                    className="pointer-events-none absolute top-6 sm:top-9 left-4 sm:left-6 right-0 bottom-0 rounded-[24px] sm:rounded-[28px] bg-[#042ea8] shadow-card"
                     aria-hidden="true"
                   />
                   {/* Clean rounded framed hero image */}
@@ -345,10 +345,10 @@ export function HomePage() {
               {OUTCOME_PILLARS.map((item) => (
                 <div
                   key={item}
-                  className="bg-white rounded-xl border border-slate-200/90 px-5 py-4 flex items-center gap-3.5 shadow-subtle hover:border-brand/50 transition-colors"
+                  className="group bg-white rounded-xl border border-slate-200/90 px-5 py-4 flex items-center gap-3.5 shadow-subtle hover:border-[#032380] hover:bg-[#032380]/[0.04] hover:shadow-[0_10px_24px_-8px_rgba(4,46,168,0.2)] transition-all duration-200"
                 >
-                  <VerifiedSeal variant="teal" size="md" />
-                  <span className="text-sm sm:text-[0.9375rem] font-semibold text-navy">{item}</span>
+                  <VerifiedSeal variant="teal" size="md" className="transition-transform duration-200 group-hover:scale-105" />
+                  <span className="text-sm sm:text-[0.9375rem] font-semibold text-navy group-hover:text-[#032380] transition-colors duration-200">{item}</span>
                 </div>
               ))}
             </div>
@@ -358,8 +358,8 @@ export function HomePage() {
             <div className="rounded-2xl bg-white border border-slate-200 p-7 sm:p-10 shadow-subtle">
               <div className="flex flex-col md:flex-row md:items-start justify-between gap-6">
                 <div className="max-w-3xl space-y-2.5">
-                  <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-brand">
-                    <VerifiedSeal variant="navy" size="sm" />
+                  <div className="group inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-[#042ea8] hover:text-[#032380] transition-colors duration-200">
+                    <VerifiedSeal variant="teal" size="sm" />
                     <span>Institutional Readiness</span>
                   </div>
                   <h3 className="font-heading text-xl sm:text-2xl font-bold text-navy">
@@ -376,7 +376,7 @@ export function HomePage() {
               {evidenceCards.length > 0 && (
                 <div className="mt-9 pt-8 border-t border-slate-200">
                   <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
-                    <span className="inline-flex items-center gap-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-brand">
+                    <span className="group inline-flex items-center gap-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-[#042ea8] hover:text-[#032380] transition-colors duration-200">
                       <VerifiedSeal variant="teal" size="sm" />
                       <span>Verified Relevant Delivery Experience</span>
                     </span>
@@ -388,13 +388,13 @@ export function HomePage() {
                     {evidenceCards.map((card) => (
                       <div
                         key={card.id}
-                        className="rounded-xl bg-softgrey border border-slate-200 p-6 flex flex-col justify-between border-t-2 border-t-brand"
+                        className="group rounded-xl bg-softgrey border border-slate-200 p-6 flex flex-col justify-between border-t-2 border-t-[#042ea8] hover:border-[#032380] hover:border-t-[#032380] hover:shadow-[0_12px_28px_-10px_rgba(4,46,168,0.2)] transition-all duration-200"
                       >
                         <div>
                           <p className="font-heading text-3xl font-extrabold text-navy tracking-tight">
                             {card.metric_label || card.title}
                           </p>
-                          <p className="text-sm font-semibold text-brand mt-1.5">{card.title}</p>
+                          <p className="text-sm font-semibold text-[#042ea8] group-hover:text-[#032380] transition-colors duration-200 mt-1.5">{card.title}</p>
                           <p className="text-xs text-charcoal/80 mt-2.5 leading-relaxed">{card.summary}</p>
                         </div>
                         {card.attribution && (
@@ -419,11 +419,11 @@ export function HomePage() {
 
       {/* 7. WINSTEPS IMPACT Preview — Blue Top Band + Elevated White Logo-Grid Card */}
       <section className="relative bg-white pb-16 sm:pb-24 [overflow-x:clip]">
-        {/* Rich #0645ff Blue Gradient Top Band */}
+        {/* Rich #042ea8 Blue Gradient Top Band */}
         <div
           className="relative w-full text-white pt-16 sm:pt-20 lg:pt-24 pb-32 sm:pb-36"
           style={{
-            background: 'linear-gradient(120deg, #042ea8 0%, #0645ff 55%, #1d70ff 100%)',
+            background: 'linear-gradient(135deg, #02195c 0%, #042ea8 55%, #032380 100%)',
           }}
         >
           <div
@@ -448,7 +448,7 @@ export function HomePage() {
             <div className="pt-2">
               <Link
                 to="/ecosystem#impact"
-                className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-white text-[#0645ff] text-sm sm:text-base font-semibold hover:bg-blue-50 active:bg-blue-100 transition-colors shadow-elevated group"
+                className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-white text-[#042ea8] text-sm sm:text-base font-semibold hover:bg-[#032380] hover:text-white active:bg-[#02195c] active:text-white transition-all duration-200 shadow-elevated hover:shadow-[0_8px_24px_rgba(4,46,168,0.32)] ring-1 ring-white/40 group"
               >
                 <span>Discover the IMPACT Framework</span>
                 <ArrowRight
@@ -465,11 +465,11 @@ export function HomePage() {
           <div className="rounded-2xl sm:rounded-3xl bg-white border border-slate-200/80 shadow-[0_24px_64px_-20px_rgba(16,38,62,0.16)] px-6 py-9 sm:px-12 sm:py-12">
             {/* Subtle Flow Indicator Line (matches reference centered heading inside card) */}
             <p className="text-center text-xs sm:text-sm font-semibold tracking-wide text-slate-600 mb-8 sm:mb-10">
-              Identify <span className="text-[#0645ff] mx-1">→</span> Map{' '}
-              <span className="text-[#0645ff] mx-1">→</span> Plan{' '}
-              <span className="text-[#0645ff] mx-1">→</span> Activate{' '}
-              <span className="text-[#0645ff] mx-1">→</span> Capture{' '}
-              <span className="text-[#0645ff] mx-1">→</span> Transform
+              Identify <span className="text-[#042ea8] mx-1">→</span> Map{' '}
+              <span className="text-[#042ea8] mx-1">→</span> Plan{' '}
+              <span className="text-[#042ea8] mx-1">→</span> Activate{' '}
+              <span className="text-[#042ea8] mx-1">→</span> Capture{' '}
+              <span className="text-[#042ea8] mx-1">→</span> Transform
             </p>
 
             {/* 3x2 Desktop / 2x3 Mobile Brand Wordmark Emblem Grid */}
@@ -477,7 +477,7 @@ export function HomePage() {
               {IMPACT_WORDMARKS.map((stage) => (
                 <div
                   key={stage.code}
-                  className="w-full max-w-[230px] flex items-center justify-center p-2 sm:p-3 rounded-xl hover:bg-slate-50/90 transition-colors"
+                  className="w-full max-w-[230px] flex items-center justify-center p-2.5 sm:p-3.5 rounded-xl border border-transparent hover:border-[#032380] hover:bg-[#032380]/[0.05] hover:shadow-[0_10px_26px_-10px_rgba(4,46,168,0.22)] active:border-[#02195c] active:bg-[#02195c]/[0.09] transition-all duration-200 hover:-translate-y-0.5"
                 >
                   <img
                     src={stage.src}
@@ -495,29 +495,36 @@ export function HomePage() {
       </section>
 
       {/* 8. Final Discovery Session CTA */}
-      <section className="py-18 sm:py-24 bg-softgrey border-t border-slate-200/80">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <section className="py-16 sm:py-24 bg-white border-0 [overflow-x:clip]">
+        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <Reveal>
-            <SectionHeading
-              eyebrow={discoveryBanner?.eyebrow || 'Institutional Discovery'}
-              title={discoveryBanner?.title || 'Shape the Next Chapter of Your Institution.'}
-              subtitle={
-                discoveryBanner?.subtitle ||
-                'A focused discovery session can help identify development priorities, suitable partnership models and practical next steps for the academic year ahead.'
-              }
-              align="center"
-            />
-            <div className="mt-9">
-              <Link
-                to={discoveryBanner?.cta_link || '/contact'}
-                className="inline-flex items-center gap-2.5 px-7 py-4 rounded-full bg-[#0645ff] text-white font-semibold text-sm sm:text-base hover:bg-[#0537cc] active:bg-[#042ea8] transition-colors shadow-card group"
-              >
-                <span>{discoveryBanner?.cta_label || 'Request an Institutional Discovery Session'}</span>
-                <ArrowUpRight
-                  className="w-4 h-4 text-white transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                  aria-hidden="true"
-                />
-              </Link>
+            <div className="space-y-5 sm:space-y-6">
+              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white border border-slate-200/90 shadow-subtle text-xs font-semibold text-slate-700">
+                <span className="w-2 h-2 rounded-full bg-[#042ea8]" aria-hidden="true" />
+                <span>{discoveryBanner?.eyebrow || 'Institutional Discovery'}</span>
+              </div>
+
+              <h2 className="font-heading text-3xl sm:text-5xl font-bold tracking-tight text-slate-950 leading-[1.1]">
+                {discoveryBanner?.title || 'Shape the Next Chapter of Your Institution.'}
+              </h2>
+
+              <p className="max-w-2xl mx-auto text-base sm:text-lg text-slate-600 leading-relaxed">
+                {discoveryBanner?.subtitle ||
+                  'A focused discovery session can help identify development priorities, suitable partnership models and practical next steps for the academic year ahead.'}
+              </p>
+
+              <div className="pt-3">
+                <Link
+                  to={discoveryBanner?.cta_link || '/contact'}
+                  className="inline-flex items-center gap-2.5 px-7 py-4 rounded-full bg-[#042ea8] text-white font-semibold text-sm sm:text-base hover:bg-[#032380] active:bg-[#02195c] transition-all duration-200 shadow-[0_4px_14px_rgba(4,46,168,0.28)] hover:shadow-[0_8px_24px_rgba(4,46,168,0.32)] hover:-translate-y-0.5 group"
+                >
+                  <span>{discoveryBanner?.cta_label || 'Request an Institutional Discovery Session'}</span>
+                  <ArrowUpRight
+                    className="w-4 h-4 text-white transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                    aria-hidden="true"
+                  />
+                </Link>
+              </div>
             </div>
           </Reveal>
         </div>

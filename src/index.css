@@ -23,7 +23,7 @@
   input:focus-visible,
   select:focus-visible,
   textarea:focus-visible {
-    outline: 2px solid #0645ff;
+    outline: 2px solid #042ea8;
     outline-offset: 2px;
   }
 }
@@ -46,13 +46,13 @@
 /* Soft pale sky-blue / softgrey to white hero canvas */
 .bg-hero-canvas {
   background:
-    radial-gradient(ellipse 68% 72% at 6% 10%, rgba(6, 69, 255, 0.06) 0%, rgba(244, 247, 250, 0.72) 48%, rgba(255, 255, 255, 0) 100%),
+    radial-gradient(ellipse 68% 72% at 6% 10%, rgba(4,46,168, 0.06) 0%, rgba(244, 247, 250, 0.72) 48%, rgba(255, 255, 255, 0) 100%),
     linear-gradient(135deg, #EAF1F8 0%, #F4F7FA 36%, #FFFFFF 76%);
 }
 
 /* Crisp subtle dotted grid ("kutty dots") for hero image framing */
 .bg-hero-dots {
-  background-image: radial-gradient(circle, rgba(6, 69, 255, 0.16) 1.5px, transparent 1.75px);
+  background-image: radial-gradient(circle, rgba(4,46,168, 0.16) 1.5px, transparent 1.75px);
   background-size: 16px 16px;
 }
 
@@ -110,4 +110,72 @@
 
 .no-scrollbar::-webkit-scrollbar {
   display: none;
+}
+
+/* Pillar Cards — Editorial Glass-Frost Unveil & Icon Halo Pulse */
+@keyframes pillar-sheen-wipe {
+  0% {
+    transform: translateX(-115%) skewX(-16deg);
+    opacity: 0.92;
+  }
+  70% {
+    opacity: 0.55;
+  }
+  100% {
+    transform: translateX(135%) skewX(-16deg);
+    opacity: 0;
+  }
+}
+
+@keyframes pillar-icon-halo {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.55;
+  }
+  100% {
+    transform: scale(1.48);
+    opacity: 0;
+  }
+}
+
+.pillar-sheen-wipe {
+  animation: pillar-sheen-wipe 900ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.pillar-icon-halo {
+  animation: pillar-icon-halo 900ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes pillar-panel-fade {
+  0% {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.pillar-panel-fade {
+  animation: pillar-panel-fade 320ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pillar-sheen-wipe,
+  .pillar-icon-halo,
+  .pillar-panel-fade {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+/* Annual Partnership Roadmap — subtle warm off-white graph-paper grid */
+.bg-roadmap-grid {
+  background-color: #faf8f6;
+  background-image:
+    linear-gradient(to right, rgba(237, 230, 226, 0.72) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(237, 230, 226, 0.72) 1px, transparent 1px);
+  background-size: 44px 44px;
 }

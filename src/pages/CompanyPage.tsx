@@ -1,13 +1,16 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowUpRight, ShieldCheck, Compass, Target, Sparkles } from 'lucide-react';
+import { ArrowUpRight, ShieldCheck } from 'lucide-react';
 import { PublicLayout } from '../components/layout/PublicLayout';
 import { SeoHead } from '../components/common/SeoHead';
 import { SectionHeading } from '../components/common/SectionHeading';
 import { VerifiedSeal } from '../components/common/VerifiedSeal';
 import { Reveal } from '../components/common/Reveal';
 import { ImageWithFallback } from '../components/common/ImageWithFallback';
+import { EditorialQuoteSplit } from '../components/common/EditorialQuoteSplit';
 import { EcosystemNodesDiagram } from '../components/diagrams/EcosystemNodesDiagram';
+import { AboutAmbientField } from '../components/company/AboutAmbientField';
+import { PillarsDepthStage } from '../components/company/PillarsDepthStage';
 import { FALLBACK_MEDIA } from '../config/fallbackMedia';
 import { publicApi } from '../services/api';
 import { CompanyContentResponse, SiteSettings } from '../types';
@@ -70,35 +73,49 @@ export function CompanyPage() {
         canonicalPath="/company"
       />
 
-      {/* Hero */}
-      <section className="bg-navy bg-institutional-grid text-white pt-[116px] pb-16 sm:pt-[136px] sm:pb-20 md:pt-[172px] lg:pt-[184px] lg:pb-22 border-b border-navy-light">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-            <div className="lg:col-span-7 space-y-5">
-              <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15">
-                <VerifiedSeal variant="onDark" size="sm" />
-                <p className="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.16em] text-slate-100">
+      {/* Hero — Pure White Editorial Asymmetric Layout + Subtle Three.js Ambient Field */}
+      <section className="relative bg-white text-slate-950 pt-[116px] pb-16 sm:pt-[136px] sm:pb-20 md:pt-[172px] lg:pt-[184px] lg:pb-24 border-b border-slate-200/80 overflow-hidden [overflow-x:clip]">
+        <AboutAmbientField />
+
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+            <div className="lg:col-span-6 xl:col-span-7 space-y-6">
+              <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white border border-slate-200/90 shadow-subtle">
+                <VerifiedSeal variant="teal" size="sm" />
+                <p className="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.16em] text-[#042ea8]">
                   {heroBanner?.eyebrow || 'ABOUT WINSTEPS'}
                 </p>
               </div>
-              <h1 className="font-heading text-3xl sm:text-5xl font-extrabold text-white leading-[1.1] tracking-[-0.025em]">
+              <h1 className="font-heading text-3xl sm:text-5xl lg:text-[3.35rem] font-extrabold text-[#10263E] leading-[1.07] tracking-[-0.03em]">
                 {heroBanner?.title || 'Advancing Education Through Purposeful Innovation.'}
               </h1>
-              <p className="text-base sm:text-lg text-slate-200 leading-[1.65] max-w-2xl">
+              <p className="text-base sm:text-lg text-slate-600 leading-[1.7] max-w-xl">
                 {heroBanner?.subtitle ||
                   'A strategic institutional partner connecting educational expertise, responsible technology and structured development.'}
               </p>
+              <div className="pt-1 flex items-center gap-3">
+                <span className="h-[2px] w-10 rounded-full bg-[#042ea8]" aria-hidden="true" />
+                <span className="h-[1px] w-20 bg-slate-200/90" aria-hidden="true" />
+              </div>
             </div>
-            <div className="lg:col-span-5">
-              <div className="rounded-2xl overflow-hidden border border-white/15 bg-navy-dark shadow-elevated">
-                <div className="aspect-[16/10] overflow-hidden bg-navy-light/30">
-                  <ImageWithFallback
-                    src={heroBanner?.image_url}
-                    fallbackSrc={FALLBACK_MEDIA.companyHero.url}
-                    alt={heroBanner?.alt_text || FALLBACK_MEDIA.companyHero.alt}
-                    loading="eager"
-                    className="w-full h-full object-cover"
-                  />
+
+            <div className="lg:col-span-6 xl:col-span-5">
+              <div className="relative">
+                {/* Delicate architectural corner accent behind media */}
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none hidden sm:block absolute -bottom-3 -right-3 w-full h-full rounded-[28px] border border-[#042ea8]/20 bg-white/40"
+                />
+                <div className="relative rounded-3xl overflow-hidden border border-slate-200/80 bg-white shadow-[0_24px_54px_-24px_rgba(4,46,168,0.18),0_4px_14px_-6px_rgba(16,38,62,0.08)]">
+                  <div className="aspect-[16/10] overflow-hidden bg-slate-100">
+                    <ImageWithFallback
+                      src={heroBanner?.image_url}
+                      fallbackSrc={FALLBACK_MEDIA.companyHero.url}
+                      alt={heroBanner?.alt_text || FALLBACK_MEDIA.companyHero.alt}
+                      loading="eager"
+                      className="w-full h-full object-cover"
+                    />
+                  </div>
                 </div>
               </div>
             </div>
@@ -132,134 +149,151 @@ export function CompanyPage() {
             </div>
           </Reveal>
 
-          {/* Vision, Mission & Philosophy Triad */}
-          <div className="mt-16 grid grid-cols-1 md:grid-cols-3 gap-7">
-            <Reveal delayMs={0}>
-              <div className="h-full rounded-2xl bg-softgrey border border-slate-200 p-8 shadow-subtle">
-                <div className="w-11 h-11 rounded-xl bg-navy text-white flex items-center justify-center mb-5">
-                  <Compass className="w-5 h-5" strokeWidth={1.75} aria-hidden="true" />
-                </div>
-                <h2 className="font-heading text-xl font-bold text-navy">Vision</h2>
-                <p className="mt-3 text-sm sm:text-base text-charcoal/85 leading-[1.65]">
-                  To contribute to a future-ready education ecosystem where institutions empower learners,
-                  strengthen educators and embrace purposeful innovation.
-                </p>
-              </div>
-            </Reveal>
-
-            <Reveal delayMs={70}>
-              <div className="h-full rounded-2xl bg-softgrey border border-slate-200 p-8 shadow-subtle">
-                <div className="w-11 h-11 rounded-xl bg-brand text-white flex items-center justify-center mb-5">
-                  <Target className="w-5 h-5" strokeWidth={1.75} aria-hidden="true" />
-                </div>
-                <h2 className="font-heading text-xl font-bold text-navy">Mission</h2>
-                <p className="mt-3 text-sm sm:text-base text-charcoal/85 leading-[1.65]">
-                  To translate institutional ambitions into meaningful progress through customised learning,
-                  career development, digital intelligence and strategic partnerships.
-                </p>
-              </div>
-            </Reveal>
-
-            <Reveal delayMs={140}>
-              <div className="h-full rounded-2xl bg-navy text-white p-8 shadow-card border border-navy-light">
-                <div className="w-11 h-11 rounded-xl bg-brand text-white flex items-center justify-center mb-5">
-                  <Sparkles className="w-5 h-5" strokeWidth={1.75} aria-hidden="true" />
-                </div>
-                <h2 className="font-heading text-xl font-bold text-white">
-                  Human-led. AI-enabled. Outcome-driven.
-                </h2>
-                <p className="mt-3 text-sm sm:text-base text-slate-200 leading-[1.65]">
-                  Human expertise guides educational decisions, facilitation and stakeholder relationships.
-                  Appropriate AI and digital tools support learning, assessment and insight. Agreed outcomes
-                  and transparent evaluation inform continuous improvement.
-                </p>
-              </div>
-            </Reveal>
+          {/* Vision, Mission & Philosophy Triad — Editorial Three.js Depth Stage */}
+          <div className="mt-14 sm:mt-16 pt-10 sm:pt-12 border-t border-slate-200/80 [overflow-x:clip]">
+            <PillarsDepthStage />
           </div>
         </div>
       </section>
 
-      {/* Five Corporate Values with Bespoke VerifiedSeal Badges */}
-      <section className="py-18 sm:py-24 bg-softgrey bg-editorial-grid border-y border-slate-200/80">
+      {/* Five Corporate Values — Pure White Sticky Left + Stacked Right Cards */}
+      <section
+        aria-label="Guiding Principles"
+        className="py-14 sm:py-18 lg:py-20 bg-white border-y border-slate-200/80 [overflow-x:clip]"
+      >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <SectionHeading
-            eyebrow="Guiding Principles"
-            title="Corporate Values"
-            subtitle="Every institutional engagement is grounded in ethical conduct, professional delivery standards and shared accountability."
-          />
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+            {/* Sticky Left Column */}
+            <div className="lg:col-span-5 lg:sticky lg:top-32 lg:self-start space-y-5">
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-slate-200/90 shadow-subtle">
+                <span className="w-2 h-2 rounded-full bg-[#042ea8]" aria-hidden="true" />
+                <span className="text-[11px] sm:text-xs font-bold uppercase tracking-[0.16em] text-[#042ea8]">
+                  Guiding Principles
+                </span>
+              </div>
 
-          <div className="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5">
-            {CORPORATE_VALUES.map((val, idx) => (
-              <Reveal key={val.name} delayMs={idx * 50}>
-                <div className="h-full bg-white rounded-2xl border border-slate-200 p-6 shadow-subtle hover:border-brand transition-colors flex flex-col justify-between">
-                  <div>
-                    <div className="flex items-center justify-between mb-4">
-                      <VerifiedSeal variant="teal" size="md" />
-                      <span className="font-heading text-xs font-extrabold text-slate-400">
-                        {val.code}
-                      </span>
+              <h2 className="font-heading text-3xl sm:text-4xl lg:text-[2.75rem] font-extrabold text-[#10263E] leading-[1.1] tracking-[-0.025em]">
+                Corporate Values
+              </h2>
+
+              <p className="text-base sm:text-[1.0625rem] text-charcoal/80 leading-[1.68] max-w-md">
+                Every institutional engagement is grounded in ethical conduct, professional delivery
+                standards and shared accountability.
+              </p>
+
+              {/* Compact 01–05 Quick-Jump Pillar Index (existing principle titles only) */}
+              <nav aria-label="Corporate Values index" className="pt-2 max-w-sm">
+                <ul className="divide-y divide-slate-100 border-t border-b border-slate-100">
+                  {CORPORATE_VALUES.map((val) => (
+                    <li key={val.code}>
+                      <a
+                        href={`#value-${val.code}`}
+                        className="group flex items-center gap-3 py-2.5 text-sm font-semibold text-slate-700 hover:text-[#042ea8] transition-colors"
+                      >
+                        <span
+                          className="w-6 h-6 rounded-full text-white text-[11px] font-heading font-bold flex items-center justify-center shrink-0"
+                          style={{
+                            background: 'linear-gradient(135deg, #02195c 0%, #032380 48%, #042ea8 100%)',
+                          }}
+                        >
+                          {val.code}
+                        </span>
+                        <span>{val.name}</span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </nav>
+            </div>
+
+            {/* Right Column — Vertically Stacked White Value Cards (01 -> 05) */}
+            <div className="lg:col-span-7 space-y-4">
+              {CORPORATE_VALUES.map((val, idx) => (
+                <Reveal key={val.name} delayMs={idx * 50}>
+                  <article
+                    id={`value-${val.code}`}
+                    className="group scroll-mt-36 rounded-2xl bg-white border border-slate-200/80 p-6 sm:p-7 shadow-subtle hover:shadow-card transition-shadow duration-200 flex items-start gap-5 sm:gap-6"
+                  >
+                    {/* Blue-Gradient Circular Number Badge */}
+                    <div
+                      className="w-12 h-12 sm:w-14 sm:h-14 rounded-full text-white font-heading font-extrabold text-sm sm:text-base flex items-center justify-center shrink-0 shadow-[0_6px_16px_-4px_rgba(4,46,168,0.4)]"
+                      style={{
+                        background: 'linear-gradient(135deg, #02195c 0%, #032380 48%, #042ea8 100%)',
+                      }}
+                    >
+                      {val.code}
                     </div>
-                    <h3 className="font-heading text-lg font-bold text-navy">{val.name}</h3>
-                    <p className="mt-2 text-sm text-charcoal/85 leading-relaxed">{val.description}</p>
-                  </div>
-                </div>
-              </Reveal>
-            ))}
+
+                    {/* Horizontal Card Content */}
+                    <div className="min-w-0 flex-1 space-y-1.5 pt-0.5">
+                      <div className="flex items-center justify-between gap-3">
+                        <h3 className="font-heading text-xl sm:text-2xl font-bold text-[#10263E] leading-snug">
+                          {val.name}
+                        </h3>
+                        <VerifiedSeal variant="teal" size="md" />
+                      </div>
+                      <p className="text-sm sm:text-base text-charcoal/80 leading-[1.65]">
+                        {val.description}
+                      </p>
+                    </div>
+                  </article>
+                </Reveal>
+              ))}
+            </div>
           </div>
         </div>
       </section>
 
-      {/* Trust & Governance + Responsible AI */}
-      <section className="pt-16 pb-12 md:pt-20 md:pb-14 bg-white">
+      {/* Trust & Governance + Responsible AI — Two-Column Editorial Split */}
+      <section className="pt-16 pb-14 md:pt-24 md:pb-20 bg-white [overflow-x:clip]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
-            <div className="lg:col-span-5">
-              <SectionHeading
-                eyebrow="Trust & Governance"
-                title="Professional Standards. Responsible Innovation."
-              />
-            </div>
-            <div className="lg:col-span-7">
-              <div className="rounded-2xl bg-softgrey border border-slate-200 p-7 sm:p-9 space-y-5 shadow-subtle">
-                <div className="flex items-center gap-3 text-navy font-heading font-bold text-lg">
-                  <div className="w-10 h-10 rounded-xl bg-navy text-white flex items-center justify-center shrink-0">
-                    <ShieldCheck className="w-5 h-5 text-sky-300" aria-hidden="true" />
-                  </div>
-                  <span>Safeguarding, Delivery Governance &amp; Responsible AI</span>
-                </div>
-                <p className="text-sm sm:text-base text-charcoal/90 leading-[1.7]">
-                  Institutional confidence depends on reliable coordination, qualified facilitators,
-                  appropriate safeguarding and transparent reporting. Engagements are designed around agreed
-                  responsibilities, delivery schedules and review milestones.
-                </p>
-                <p className="text-sm sm:text-base text-charcoal/90 leading-[1.7]">
-                  Responsible technology adoption considers data privacy, age suitability, accessibility,
-                  human oversight and the limitations of AI-generated information.
-                </p>
-                <div className="pt-3 border-t border-slate-200 grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs font-semibold text-navy">
-                  <div className="flex items-center gap-2">
-                    <VerifiedSeal variant="teal" size="sm" />
-                    <span>Data privacy &amp; age suitability</span>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <VerifiedSeal variant="teal" size="sm" />
-                    <span>Human oversight over AI insights</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          {/* Experience & Dynamic Leadership Profiles (hidden if unapproved/empty) */}
-          <div className="space-y-8 pt-10 border-t border-slate-200">
+          <div className="space-y-10 lg:space-y-12">
             <SectionHeading
-              eyebrow="Founding Perspective"
-              title="Experience. Expertise. Perspective."
-              subtitle="Educational programme coordination, learner development and industry engagement experience inform the founding team's approach. Relevant expertise supports the design of institution-specific initiatives and professional implementation."
+              eyebrow="Trust & Governance"
+              title="Professional Standards. Responsible Innovation."
             />
 
+            <EditorialQuoteSplit
+              imageSrc={FALLBACK_MEDIA.leadership.url}
+              imageFallbackSrc="/assets/images/company-governance.svg"
+              imageAlt={FALLBACK_MEDIA.leadership.alt}
+              paragraphs={[
+                'Institutional confidence depends on reliable coordination, qualified facilitators, appropriate safeguarding and transparent reporting. Engagements are designed around agreed responsibilities, delivery schedules and review milestones.',
+                'Responsible technology adoption considers data privacy, age suitability, accessibility, human oversight and the limitations of AI-generated information.',
+              ]}
+              attributionIcon={<ShieldCheck className="w-5 h-5" strokeWidth={1.85} aria-hidden="true" />}
+              attributionTitle="Safeguarding, Delivery Governance & Responsible AI"
+              pills={['Data privacy & age suitability', 'Human oversight over AI insights']}
+            />
+          </div>
+
+          {/* Founding Perspective — Centered Editorial Statement & Dynamic Leadership Profiles */}
+          <div className="pt-16 sm:pt-20 lg:pt-24 pb-4 sm:pb-8 border-t border-slate-200 [overflow-x:clip]">
+            <Reveal>
+              <div className="max-w-4xl mx-auto text-center">
+                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-[#042ea8]/20 mb-6 sm:mb-7">
+                  <span className="w-2 h-2 rounded-full bg-[#042ea8]" aria-hidden="true" />
+                  <span className="text-[11px] sm:text-xs font-bold uppercase tracking-[0.16em] text-[#042ea8]">
+                    Founding Perspective
+                  </span>
+                </div>
+
+                <h2 className="font-heading text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-slate-950 leading-[1.08]">
+                  Experience<span className="text-[#042ea8]">.</span> Expertise
+                  <span className="text-[#042ea8]">.</span> Perspective
+                  <span className="text-[#042ea8]">.</span>
+                </h2>
+
+                <p className="max-w-3xl mx-auto mt-6 text-base sm:text-lg text-slate-600 leading-relaxed">
+                  Educational programme coordination, learner development and industry engagement
+                  experience inform the founding team&apos;s approach. Relevant expertise supports the
+                  design of institution-specific initiatives and professional implementation.
+                </p>
+              </div>
+            </Reveal>
+
             {leadership.length > 0 && (
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+              <div className="mt-14 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
                 {leadership.map((profile) => (
                   <article
                     key={profile.id}
@@ -294,33 +328,26 @@ export function CompanyPage() {
               </div>
             )}
           </div>
-
-          {/* Connected Ecosystem 5-Node Diagram */}
-          <div className="space-y-6 pt-10 border-t border-slate-200">
-            <SectionHeading
-              eyebrow="Stakeholder Architecture"
-              title="Connected for Institutional Success."
-              subtitle="Educational leaders, educators, learners, technology specialists and industry partners each contribute to a connected development ecosystem. RK INFOWORK can support technology development and employer-side recruitment where separately agreed."
-            />
-            <EcosystemNodesDiagram />
-          </div>
         </div>
       </section>
 
+      {/* Stakeholder Architecture — Full-Bleed Warm Sand Editorial Cards */}
+      <EcosystemNodesDiagram />
+
       {/* CTA */}
-      <section className="py-16 md:py-20 bg-navy text-white text-center">
+      <section className="pt-16 pb-16 sm:pt-20 sm:pb-24 mb-4 sm:mb-0 bg-white border-0 text-center [overflow-x:clip]">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 space-y-5 md:space-y-6">
-          <h2 className="font-heading text-2xl sm:text-3xl md:text-4xl font-extrabold text-white tracking-[-0.02em] leading-[1.2]">
+          <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-bold text-slate-950 tracking-tight leading-[1.12]">
             Progress Begins with the Right Partnership.
           </h2>
-          <p className="text-base sm:text-lg text-slate-200 leading-relaxed max-w-2xl mx-auto">
+          <p className="text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl mx-auto">
             Connect with WINSTEPS to explore development opportunities aligned with your institution&apos;s
             strategic direction.
           </p>
           <div className="pt-2 flex justify-center">
             <Link
               to="/contact"
-              className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-[#0645ff] text-white font-semibold hover:bg-[#0537cc] active:bg-[#042ea8] transition-colors shadow-card"
+              className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-[#042ea8] text-white font-semibold hover:bg-[#032380] active:bg-[#02195c] transition-colors shadow-card"
             >
               <span>Partner With Us</span>
               <ArrowUpRight className="w-4 h-4" aria-hidden="true" />

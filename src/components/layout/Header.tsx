@@ -30,7 +30,7 @@ export function Header() {
       </a>
 
       {/* Top Blue Utility Strip (Desktop/Tablet) */}
-      <div className="hidden md:block bg-[#0645ff] text-white pointer-events-auto">
+      <div className="hidden md:block bg-[#042ea8] text-white pointer-events-auto">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-9 flex items-center justify-between text-[11px] tracking-wide">
           <div className="flex items-center gap-3">
             <span className="font-semibold text-white">
@@ -56,7 +56,7 @@ export function Header() {
       {/* Floating Rounded Main Header — No white background strip around it */}
       <div className="w-full bg-transparent px-3 sm:px-6 lg:px-8 pt-3 pb-0">
         <div className="max-w-7xl mx-auto">
-          <div className="pointer-events-auto bg-white/95 backdrop-blur-md border border-[#0645ff]/15 rounded-full shadow-[0_8px_30px_rgba(6,69,255,0.08)] px-4 sm:px-6 h-16 sm:h-[72px] flex items-center justify-between transition-all">
+          <div className="pointer-events-auto bg-white/95 backdrop-blur-md border border-[#042ea8]/15 rounded-full shadow-[0_8px_30px_rgba(4,46,168,0.08)] px-4 sm:px-6 h-16 sm:h-[72px] flex items-center justify-between transition-all">
             {/* Brand Lockup */}
             <Link
               to="/"
@@ -70,7 +70,7 @@ export function Header() {
                 className="hidden xl:inline-block h-6 w-px bg-slate-200"
                 aria-hidden="true"
               />
-              <span className="hidden xl:inline-block text-[11px] font-semibold uppercase tracking-[0.12em] text-[#0645ff]">
+              <span className="hidden xl:inline-block text-[11px] font-semibold uppercase tracking-[0.12em] text-[#042ea8]">
                 Institutional Success Partner
               </span>
             </Link>
@@ -88,8 +88,8 @@ export function Header() {
                   className={({ isActive }) =>
                     `px-4 py-2 rounded-full text-sm transition-all duration-200 ${
                       isActive
-                        ? 'bg-[#0645ff] text-white font-semibold shadow-sm'
-                        : 'text-slate-700 hover:text-[#0645ff] hover:bg-white font-medium'
+                        ? 'bg-[#042ea8] text-white font-semibold shadow-sm'
+                        : 'text-slate-700 hover:text-[#042ea8] hover:bg-white font-medium'
                     }`
                   }
                 >
@@ -102,7 +102,7 @@ export function Header() {
             <div className="flex items-center gap-2.5">
               <Link
                 to="/contact"
-                className="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#0645ff] text-white text-sm font-semibold hover:bg-[#0537cc] active:bg-[#042ea8] transition-all shadow-[0_4px_14px_rgba(6,69,255,0.28)] group"
+                className="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#042ea8] text-white text-sm font-semibold hover:bg-[#032380] active:bg-[#02195c] transition-all duration-200 shadow-[0_4px_14px_rgba(4,46,168,0.28)] hover:shadow-[0_8px_24px_rgba(4,46,168,0.32)] group"
               >
                 <span>Partner With Us</span>
                 <ArrowUpRight
@@ -114,7 +114,7 @@ export function Header() {
               <button
                 type="button"
                 onClick={() => setMobileOpen((prev) => !prev)}
-                className="md:hidden inline-flex items-center justify-center p-2.5 rounded-full border border-[#0645ff]/20 text-[#0645ff] bg-blue-50/60 hover:bg-blue-50 transition-colors"
+                className="md:hidden inline-flex items-center justify-center p-2.5 rounded-full border border-[#042ea8]/20 text-[#042ea8] bg-blue-50/60 hover:bg-blue-50 transition-colors"
                 aria-expanded={mobileOpen}
                 aria-controls="mobile-nav"
                 aria-label={
@@ -136,7 +136,7 @@ export function Header() {
       {mobileOpen && (
         <div
           id="mobile-nav"
-          className="pointer-events-auto md:hidden mx-3 mt-2 rounded-3xl border border-[#0645ff]/15 bg-white shadow-[0_12px_36px_rgba(6,69,255,0.12)] overflow-hidden"
+          className="pointer-events-auto md:hidden mx-3 mt-2 rounded-3xl border border-[#042ea8]/15 bg-white shadow-[0_12px_36px_rgba(4,46,168,0.12)] overflow-hidden"
         >
           <nav className="px-4 py-5 space-y-1.5" aria-label="Mobile navigation">
             {NAV_LINKS.map((item) => (
@@ -148,14 +148,14 @@ export function Header() {
                 className={({ isActive }) =>
                   `flex items-center justify-between px-4 py-3 rounded-2xl text-base font-medium transition-colors ${
                     isActive
-                      ? 'bg-blue-50 text-[#0645ff] font-semibold border border-[#0645ff]/20'
-                      : 'text-slate-700 hover:bg-slate-50 hover:text-[#0645ff]'
+                      ? 'bg-blue-50 text-[#042ea8] font-semibold border border-[#042ea8]/20'
+                      : 'text-slate-700 hover:bg-slate-50 hover:text-[#042ea8]'
                   }`
                 }
               >
                 <span>{item.label}</span>
                 <ArrowUpRight
-                  className="w-4 h-4 text-[#0645ff]"
+                  className="w-4 h-4 text-[#042ea8]"
                   aria-hidden="true"
                 />
               </NavLink>
@@ -165,7 +165,7 @@ export function Header() {
               <Link
                 to="/contact"
                 onClick={() => setMobileOpen(false)}
-                className="flex items-center justify-center gap-2 w-full px-4 py-3.5 rounded-full bg-[#0645ff] text-white text-sm font-semibold hover:bg-[#0537cc] active:bg-[#042ea8] transition-colors shadow-[0_4px_14px_rgba(6,69,255,0.28)]"
+                className="flex items-center justify-center gap-2 w-full px-4 py-3.5 rounded-full bg-[#042ea8] text-white text-sm font-semibold hover:bg-[#032380] active:bg-[#02195c] transition-all duration-200 shadow-[0_4px_14px_rgba(4,46,168,0.28)] hover:shadow-[0_8px_24px_rgba(4,46,168,0.32)]"
               >
                 <span>Partner With Us</span>
                 <ArrowUpRight className="w-4 h-4" aria-hidden="true" />

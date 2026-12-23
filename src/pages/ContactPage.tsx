@@ -2,6 +2,7 @@ import { FormEvent, useEffect, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import {
   Download,
+  Loader2,
   Mail,
   MapPin,
   Phone,
@@ -12,8 +13,7 @@ import {
 import { PublicLayout } from '../components/layout/PublicLayout';
 import { SeoHead } from '../components/common/SeoHead';
 import { VerifiedSeal } from '../components/common/VerifiedSeal';
-import { ImageWithFallback } from '../components/common/ImageWithFallback';
-import { FALLBACK_MEDIA } from '../config/fallbackMedia';
+import { ContactRopeHero } from '../components/contact/ContactRopeHero';
 import { publicApi, resolveAssetUrl } from '../services/api';
 import { SiteSettings } from '../types';
 
@@ -85,6 +85,83 @@ export function ContactPage() {
   const [submitting, setSubmitting] = useState(false);
   const [confirmationMessage, setConfirmationMessage] = useState('');
 
+  const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+  const validateField = (
+    name: keyof typeof formState,
+    state: typeof formState = formState
+  ): string => {
+    switch (name) {
+      case 'full_name':
+        return state.full_name.trim() ? '' : 'Please enter your full name.';
+      case 'designation':
+        return state.designation.trim() ? '' : 'Please enter your designation.';
+      case 'institution_name':
+        return state.institution_name.trim() ? '' : 'Please enter your institution name.';
+      case 'institution_type':
+        return state.institution_type ? '' : 'Please select an institution type.';
+      case 'official_email':
+        if (!state.official_email.trim()) return 'Please enter your official email address.';
+        return EMAIL_REGEX.test(state.official_email.trim())
+          ? ''
+          : 'Please enter a valid institutional email address.';
+      case 'primary_requirement':
+        return state.primary_requirement
+          ? ''
+          : 'Please select your primary institutional requirement.';
+      case 'contact_number': {
+        const raw = state.contact_number.trim();
+        if (!raw) return '';
+        const digits = raw.replace(/\D/g, '');
+        if (!/^[+\d\s\-()]+$/.test(raw) || digits.length < 8 || digits.length > 15) {
+          return 'Please enter a valid contact number (at least 8 digits).';
+        }
+        return '';
+      }
+      case 'consent_accepted':
+        return state.consent_accepted
+          ? ''
+          : 'Please agree to be contacted regarding this enquiry and acknowledge the Privacy Policy.';
+      default:
+        return '';
+    }
+  };
+
+  const handleFieldChange = (name: keyof typeof formState, value: string | boolean) => {
+    const nextState = { ...formState, [name]: value };
+    setFormState(nextState);
+    if (fieldErrors[name]) {
+      const err = validateField(name, nextState);
+      setFieldErrors((prev) => {
+        const copy = { ...prev };
+        if (err) copy[name] = err;
+        else delete copy[name];
+        return copy;
+      });
+    }
+  };
+
+  const handleBlur = (name: keyof typeof formState) => {
+    const err = validateField(name);
+    setFieldErrors((prev) => {
+      const copy = { ...prev };
+      if (err) copy[name] = err;
+      else delete copy[name];
+      return copy;
+    });
+  };
+
+  const getInputClass = (name: keyof typeof formState, isSelect = false) => {
+    const hasErr = Boolean(fieldErrors[name]);
+    return `w-full rounded-xl border px-4 py-3 text-sm text-slate-900 placeholder:text-slate-400 outline-none transition ${
+      isSelect ? 'bg-slate-50/40' : 'bg-slate-50/40'
+    } ${
+      hasErr
+        ? 'border-red-400 bg-red-50/30 focus:bg-white focus:border-red-500 focus:ring-2 focus:ring-red-500/15'
+        : 'border-slate-200 focus:bg-white focus:border-[#042ea8] focus:ring-2 focus:ring-[#042ea8]/15'
+    }`;
+  };
+
   useEffect(() => {
     const reqParam = resolveRequirementParam(searchParams.get('requirement'));
     if (reqParam) {
@@ -119,31 +196,39 @@ export function ContactPage() {
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
-    setFieldErrors({});
     setSubmitError('');
 
+    const validatedFields: (keyof typeof formState)[] = [
+      'full_name',
+      'designation',
+      'institution_name',
+      'institution_type',
+      'official_email',
+      'primary_requirement',
+      'contact_number',
+      'consent_accepted',
+    ];
+
     const clientErrors: Record<string, string> = {};
-    if (!formState.full_name.trim()) clientErrors.full_name = 'Please enter your full name.';
-    if (!formState.designation.trim()) clientErrors.designation = 'Please enter your designation.';
-    if (!formState.institution_name.trim())
-      clientErrors.institution_name = 'Please enter your institution name.';
-    if (!formState.institution_type) clientErrors.institution_type = 'Please select an institution type.';
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formState.official_email.trim())) {
-      clientErrors.official_email = 'Please enter a valid official email address.';
-    }
-    if (!formState.primary_requirement) {
-      clientErrors.primary_requirement = 'Please select your primary institutional requirement.';
-    }
-    if (!formState.consent_accepted) {
-      clientErrors.consent_accepted =
-        'Please agree to be contacted regarding this enquiry and acknowledge the Privacy Policy.';
-    }
+    validatedFields.forEach((field) => {
+      const err = validateField(field);
+      if (err) clientErrors[field] = err;
+    });
 
     if (Object.keys(clientErrors).length > 0) {
       setFieldErrors(clientErrors);
+      const firstInvalidKey = validatedFields.find((k) => Boolean(clientErrors[k]));
+      if (firstInvalidKey) {
+        const el = document.getElementById(firstInvalidKey);
+        if (el) {
+          el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          window.setTimeout(() => el.focus({ preventScroll: true }), 180);
+        }
+      }
       return;
     }
 
+    setFieldErrors({});
     setSubmitting(true);
     try {
       const response = await publicApi.submitEnquiry({
@@ -184,103 +269,91 @@ export function ContactPage() {
         canonicalPath="/contact"
       />
 
-      {/* Hero */}
-      <section className="bg-navy bg-institutional-grid text-white pt-[116px] pb-16 sm:pt-[136px] sm:pb-20 md:pt-[172px] lg:pt-[184px] border-b border-navy-light">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-            <div className="lg:col-span-7 space-y-5">
-              <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15">
-                <VerifiedSeal variant="onDark" size="sm" />
-                <p className="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.16em] text-slate-100">
-                  Connect With WINSTEPS
-                </p>
-              </div>
-              <h1 className="font-heading text-3xl sm:text-5xl font-extrabold text-white leading-[1.1] tracking-[-0.025em]">
-                Meaningful Partnerships Begin with a Conversation.
-              </h1>
-              <p className="text-base sm:text-lg text-slate-200 leading-[1.65] max-w-2xl">
-                Explore new possibilities for learner development, institutional advancement and educational
-                innovation through a customised WINSTEPS partnership.
-              </p>
-            </div>
-            <div className="lg:col-span-5">
-              <div className="rounded-2xl overflow-hidden border border-white/15 bg-navy-dark shadow-elevated">
-                <div className="aspect-[16/10] overflow-hidden bg-navy-light/30">
-                  <ImageWithFallback
-                    src={null}
-                    fallbackSrc={FALLBACK_MEDIA.contactHero.url}
-                    alt={FALLBACK_MEDIA.contactHero.alt}
-                    loading="eager"
-                    className="w-full h-full object-cover"
-                  />
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+      {/* Lusion-Inspired Scroll-Driven Rope Hero */}
+      <ContactRopeHero />
 
-      {/* Main Consultation Layout */}
-      <section className="py-16 sm:py-22 bg-softgrey">
+      {/* Main Consultation Layout — Clean 2-Column Editorial Pure White Canvas */}
+      <section
+        id="contact-form"
+        className="py-16 sm:py-22 lg:py-26 bg-white scroll-mt-32 border-t border-slate-200/80 [overflow-x:clip]"
+      >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-            {/* Left Column: Discovery Session Expectations + Contacts + Brochure */}
-            <aside className="lg:col-span-5 space-y-6">
-              <div className="rounded-2xl bg-white border border-slate-200 p-7 sm:p-8 shadow-subtle space-y-5">
-                <h2 className="font-heading text-2xl font-bold text-navy leading-snug">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+            {/* Left Column: Sticky Editorial Header, Safeguarding Note & Contact Details */}
+            <aside className="lg:col-span-5 lg:sticky lg:top-32 lg:self-start space-y-8">
+              <div className="space-y-5">
+                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-slate-200/90 shadow-subtle">
+                  <span className="w-2 h-2 rounded-full bg-[#042ea8]" aria-hidden="true" />
+                  <span className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#042ea8]">
+                    Begin Your Institutional Journey.
+                  </span>
+                </div>
+
+                <h2 className="font-heading text-3xl sm:text-4xl lg:text-[2.75rem] font-bold tracking-tight text-slate-950 leading-[1.08]">
                   Request an Institutional Discovery Session.
                 </h2>
-                <p className="text-sm sm:text-base text-charcoal/85 leading-[1.65]">
+
+                <p className="text-base text-slate-600 leading-[1.7]">
                   An initial conversation helps clarify academic priorities, learner development needs,
                   educator requirements, technology readiness and long-term institutional objectives.
                 </p>
-                <div className="pt-3 border-t border-slate-100">
-                  <h3 className="font-heading text-xs font-bold uppercase tracking-[0.14em] text-brand mb-4">
-                    What to Expect
-                  </h3>
-                  <ul className="space-y-3.5 text-sm text-charcoal/90">
-                    <li className="flex items-start gap-3">
-                      <VerifiedSeal variant="teal" size="sm" className="mt-0.5" />
-                      <span>A focused discussion around your institutional priorities</span>
-                    </li>
-                    <li className="flex items-start gap-3">
-                      <VerifiedSeal variant="teal" size="sm" className="mt-0.5" />
-                      <span>Identification of relevant development opportunities</span>
-                    </li>
-                    <li className="flex items-start gap-3">
-                      <VerifiedSeal variant="teal" size="sm" className="mt-0.5" />
-                      <span>Exploration of suitable partnership models</span>
-                    </li>
-                    <li className="flex items-start gap-3">
-                      <VerifiedSeal variant="teal" size="sm" className="mt-0.5" />
-                      <span>Agreed practical next steps for your academic calendar</span>
-                    </li>
-                  </ul>
-                </div>
+
+                <p className="border-l-2 border-[#042ea8] pl-4 text-sm text-slate-600 leading-relaxed">
+                  Fields marked with an asterisk (*) are required. No student records or sensitive
+                  attachments should be submitted through this enquiry form.
+                </p>
               </div>
 
-              <div className="rounded-2xl bg-white border border-slate-200 p-7 sm:p-8 shadow-subtle space-y-4">
-                <h2 className="font-heading text-xl font-bold text-navy">Connect With WINSTEPS</h2>
-                <div className="space-y-3.5 text-sm text-charcoal/90">
+              {/* What to Expect */}
+              <div className="pt-6 border-t border-slate-200 space-y-4">
+                <h3 className="font-heading text-[11px] font-bold uppercase tracking-[0.16em] text-[#042ea8]">
+                  What to Expect
+                </h3>
+                <ul className="space-y-3 text-sm text-slate-700">
+                  <li className="flex items-start gap-3">
+                    <VerifiedSeal variant="teal" size="sm" className="mt-0.5" />
+                    <span>A focused discussion around your institutional priorities</span>
+                  </li>
+                  <li className="flex items-start gap-3">
+                    <VerifiedSeal variant="teal" size="sm" className="mt-0.5" />
+                    <span>Identification of relevant development opportunities</span>
+                  </li>
+                  <li className="flex items-start gap-3">
+                    <VerifiedSeal variant="teal" size="sm" className="mt-0.5" />
+                    <span>Exploration of suitable partnership models</span>
+                  </li>
+                  <li className="flex items-start gap-3">
+                    <VerifiedSeal variant="teal" size="sm" className="mt-0.5" />
+                    <span>Agreed practical next steps for your academic calendar</span>
+                  </li>
+                </ul>
+              </div>
+
+              {/* Direct Contact Details */}
+              <div className="pt-6 border-t border-slate-200 space-y-4">
+                <h3 className="font-heading text-[11px] font-bold uppercase tracking-[0.16em] text-[#042ea8]">
+                  Connect With WINSTEPS
+                </h3>
+                <div className="space-y-3.5 text-sm text-slate-700">
                   <div className="flex items-start gap-3">
-                    <Mail className="w-4 h-4 text-brand shrink-0 mt-1" aria-hidden="true" />
+                    <Mail className="w-4 h-4 text-[#042ea8] shrink-0 mt-1" aria-hidden="true" />
                     <div>
-                      <p className="font-semibold text-navy">General Enquiries</p>
+                      <p className="font-semibold text-slate-900">General Enquiries</p>
                       <a
                         href={`mailto:${settings.contact_email || 'connect@winsteps.academy'}`}
-                        className="text-brand hover:underline break-all"
+                        className="text-[#042ea8] hover:text-[#032380] hover:underline break-all transition-colors"
                       >
                         {settings.contact_email || 'connect@winsteps.academy'}
                       </a>
                     </div>
                   </div>
                   <div className="flex items-start gap-3">
-                    <Mail className="w-4 h-4 text-brand shrink-0 mt-1" aria-hidden="true" />
+                    <Mail className="w-4 h-4 text-[#042ea8] shrink-0 mt-1" aria-hidden="true" />
                     <div>
-                      <p className="font-semibold text-navy">Institutional Partnerships</p>
+                      <p className="font-semibold text-slate-900">Institutional Partnerships</p>
                       <a
                         href={`mailto:${settings.partnership_email || 'partnerships@winsteps.academy'}`}
-                        className="text-brand hover:underline break-all"
+                        className="text-[#042ea8] hover:text-[#032380] hover:underline break-all transition-colors"
                       >
                         {settings.partnership_email || 'partnerships@winsteps.academy'}
                       </a>
@@ -288,37 +361,37 @@ export function ContactPage() {
                   </div>
                   {settings.official_phone && (
                     <div className="flex items-start gap-3">
-                      <Phone className="w-4 h-4 text-brand shrink-0 mt-1" aria-hidden="true" />
+                      <Phone className="w-4 h-4 text-[#042ea8] shrink-0 mt-1" aria-hidden="true" />
                       <div>
-                        <p className="font-semibold text-navy">Telephone</p>
+                        <p className="font-semibold text-slate-900">Telephone</p>
                         <span>{settings.official_phone}</span>
                       </div>
                     </div>
                   )}
                   {settings.official_address && (
                     <div className="flex items-start gap-3">
-                      <MapPin className="w-4 h-4 text-brand shrink-0 mt-1" aria-hidden="true" />
+                      <MapPin className="w-4 h-4 text-[#042ea8] shrink-0 mt-1" aria-hidden="true" />
                       <div>
-                        <p className="font-semibold text-navy">Office Address</p>
+                        <p className="font-semibold text-slate-900">Office Address</p>
                         <span>{settings.official_address}</span>
                       </div>
                     </div>
                   )}
                 </div>
 
-                <div className="pt-3 border-t border-slate-100 flex items-center gap-2 text-xs text-charcoal/75">
-                  <Clock className="w-4 h-4 text-brand shrink-0" aria-hidden="true" />
+                <div className="pt-2 flex items-center gap-2 text-xs text-slate-500">
+                  <Clock className="w-3.5 h-3.5 text-[#042ea8] shrink-0" aria-hidden="true" />
                   <span>Target institutional response window: one business day.</span>
                 </div>
               </div>
 
               {/* Ungated Brochure Download — hidden if URL is empty/unpublished */}
               {settings.brochure_url && (
-                <div className="rounded-2xl bg-navy bg-institutional-grid text-white p-7 sm:p-8 shadow-card space-y-4">
-                  <h2 className="font-heading text-xl font-bold text-white">
+                <div className="pt-6 border-t border-slate-200 space-y-3">
+                  <h3 className="font-heading text-base font-bold text-slate-950">
                     Institutional Partnership Brochure
-                  </h2>
-                  <p className="text-sm text-slate-200 leading-relaxed">
+                  </h3>
+                  <p className="text-sm text-slate-600 leading-relaxed">
                     Download the WINSTEPS institutional overview for leadership teams, trustees and academic
                     committees.
                   </p>
@@ -327,7 +400,7 @@ export function ContactPage() {
                     target="_blank"
                     rel="noopener noreferrer"
                     download
-                    className="inline-flex items-center justify-center gap-2 w-full px-5 py-3.5 rounded-full bg-brand text-white font-semibold text-sm hover:bg-brand-hover transition-colors"
+                    className="inline-flex items-center justify-center gap-2 w-full sm:w-auto px-5 py-3 rounded-xl bg-[#042ea8] text-white font-semibold text-sm hover:bg-[#032380] active:bg-[#02195c] transition-colors shadow-sm"
                   >
                     <Download className="w-4 h-4" aria-hidden="true" />
                     <span>Download Institutional Partnership Brochure</span>
@@ -336,47 +409,37 @@ export function ContactPage() {
               )}
             </aside>
 
-            {/* Right Column: Consultation Form */}
+            {/* Right Column: Clean Minimal White Enquiry Form Card */}
             <div id="consultation-form" className="lg:col-span-7">
-              <div className="rounded-2xl bg-white border border-slate-200 p-7 sm:p-9 shadow-card">
-                <div className="pb-5 border-b border-slate-100">
-                  <h2 className="font-heading text-2xl font-bold text-navy">
-                    Begin Your Institutional Journey.
-                  </h2>
-                  <p className="mt-2 text-sm text-charcoal/80 leading-relaxed">
-                    Fields marked with an asterisk (*) are required. No student records or sensitive
-                    attachments should be submitted through this enquiry form.
-                  </p>
-                </div>
-
+              <div className="rounded-3xl bg-white border border-slate-200/90 shadow-sm p-6 sm:p-8 lg:p-10">
                 {confirmationMessage ? (
                   <div
                     role="status"
-                    className="mt-6 rounded-2xl bg-brand-tint border border-brand/25 p-7 space-y-4"
+                    className="rounded-2xl bg-[#EBF0FF]/60 border border-[#042ea8]/20 p-7 space-y-4"
                   >
-                    <div className="flex items-center gap-3 text-navy font-heading font-bold text-lg">
+                    <div className="flex items-center gap-3 text-slate-950 font-heading font-bold text-lg">
                       <VerifiedSeal variant="teal" size="lg" />
                       <span>Institutional Enquiry Received</span>
                     </div>
-                    <p className="text-sm sm:text-base text-charcoal leading-relaxed">
+                    <p className="text-sm sm:text-base text-slate-700 leading-relaxed">
                       {confirmationMessage}
                     </p>
                     <button
                       type="button"
                       onClick={() => setConfirmationMessage('')}
-                      className="text-xs font-semibold text-brand hover:underline"
+                      className="text-xs font-semibold text-[#042ea8] hover:text-[#032380] hover:underline"
                     >
                       Submit another institutional enquiry
                     </button>
                   </div>
                 ) : (
-                  <form onSubmit={handleSubmit} noValidate className="mt-6 space-y-5">
+                  <form onSubmit={handleSubmit} noValidate className="space-y-6">
                     {submitError && (
                       <div
                         role="alert"
-                        className="rounded-xl bg-rose-50 border border-rose-200 p-4 flex items-start gap-3 text-sm text-rose-900"
+                        className="rounded-xl bg-red-50 border border-red-200 p-4 flex items-start gap-3 text-sm text-red-800"
                       >
-                        <AlertCircle className="w-5 h-5 text-rose-600 shrink-0 mt-0.5" aria-hidden="true" />
+                        <AlertCircle className="w-5 h-5 text-red-600 shrink-0 mt-0.5" aria-hidden="true" />
                         <span>{submitError}</span>
                       </div>
                     )}
@@ -397,8 +460,8 @@ export function ContactPage() {
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                       <div>
-                        <label htmlFor="full_name" className="block text-sm font-semibold text-navy mb-1.5">
-                          Full Name *
+                        <label htmlFor="full_name" className="block text-sm font-semibold text-slate-900 mb-1.5">
+                          Full Name <span className="text-[#042ea8]">*</span>
                         </label>
                         <input
                           id="full_name"
@@ -406,18 +469,22 @@ export function ContactPage() {
                           type="text"
                           required
                           value={formState.full_name}
-                          onChange={(e) => setFormState({ ...formState, full_name: e.target.value })}
+                          onChange={(e) => handleFieldChange('full_name', e.target.value)}
+                          onBlur={() => handleBlur('full_name')}
                           aria-invalid={Boolean(fieldErrors.full_name)}
-                          className="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm text-charcoal focus:border-brand"
+                          aria-describedby={fieldErrors.full_name ? 'full_name-error' : undefined}
+                          className={getInputClass('full_name')}
                         />
                         {fieldErrors.full_name && (
-                          <p className="mt-1 text-xs text-rose-700">{fieldErrors.full_name}</p>
+                          <p id="full_name-error" className="text-red-600 text-xs mt-1.5">
+                            {fieldErrors.full_name}
+                          </p>
                         )}
                       </div>
 
                       <div>
-                        <label htmlFor="designation" className="block text-sm font-semibold text-navy mb-1.5">
-                          Designation *
+                        <label htmlFor="designation" className="block text-sm font-semibold text-slate-900 mb-1.5">
+                          Designation <span className="text-[#042ea8]">*</span>
                         </label>
                         <input
                           id="designation"
@@ -426,23 +493,25 @@ export function ContactPage() {
                           required
                           placeholder="e.g., Principal, Trustee, Academic Director"
                           value={formState.designation}
-                          onChange={(e) => setFormState({ ...formState, designation: e.target.value })}
+                          onChange={(e) => handleFieldChange('designation', e.target.value)}
+                          onBlur={() => handleBlur('designation')}
                           aria-invalid={Boolean(fieldErrors.designation)}
-                          className="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm text-charcoal focus:border-brand"
+                          aria-describedby={fieldErrors.designation ? 'designation-error' : undefined}
+                          className={getInputClass('designation')}
                         />
                         {fieldErrors.designation && (
-                          <p className="mt-1 text-xs text-rose-700">{fieldErrors.designation}</p>
+                          <p id="designation-error" className="text-red-600 text-xs mt-1.5">
+                            {fieldErrors.designation}
+                          </p>
                         )}
                       </div>
-                    </div>
 
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                       <div>
                         <label
                           htmlFor="institution_name"
-                          className="block text-sm font-semibold text-navy mb-1.5"
+                          className="block text-sm font-semibold text-slate-900 mb-1.5"
                         >
-                          Institution Name *
+                          Institution Name <span className="text-[#042ea8]">*</span>
                         </label>
                         <input
                           id="institution_name"
@@ -450,30 +519,40 @@ export function ContactPage() {
                           type="text"
                           required
                           value={formState.institution_name}
-                          onChange={(e) => setFormState({ ...formState, institution_name: e.target.value })}
+                          onChange={(e) => handleFieldChange('institution_name', e.target.value)}
+                          onBlur={() => handleBlur('institution_name')}
                           aria-invalid={Boolean(fieldErrors.institution_name)}
-                          className="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm text-charcoal focus:border-brand"
+                          aria-describedby={
+                            fieldErrors.institution_name ? 'institution_name-error' : undefined
+                          }
+                          className={getInputClass('institution_name')}
                         />
                         {fieldErrors.institution_name && (
-                          <p className="mt-1 text-xs text-rose-700">{fieldErrors.institution_name}</p>
+                          <p id="institution_name-error" className="text-red-600 text-xs mt-1.5">
+                            {fieldErrors.institution_name}
+                          </p>
                         )}
                       </div>
 
                       <div>
                         <label
                           htmlFor="institution_type"
-                          className="block text-sm font-semibold text-navy mb-1.5"
+                          className="block text-sm font-semibold text-slate-900 mb-1.5"
                         >
-                          Institution Type *
+                          Institution Type <span className="text-[#042ea8]">*</span>
                         </label>
                         <select
                           id="institution_type"
                           name="institution_type"
                           required
                           value={formState.institution_type}
-                          onChange={(e) => setFormState({ ...formState, institution_type: e.target.value })}
+                          onChange={(e) => handleFieldChange('institution_type', e.target.value)}
+                          onBlur={() => handleBlur('institution_type')}
                           aria-invalid={Boolean(fieldErrors.institution_type)}
-                          className="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm text-charcoal bg-white focus:border-brand"
+                          aria-describedby={
+                            fieldErrors.institution_type ? 'institution_type-error' : undefined
+                          }
+                          className={getInputClass('institution_type', true)}
                         >
                           <option value="">Select institution type</option>
                           {INSTITUTION_TYPES.map((type) => (
@@ -483,18 +562,18 @@ export function ContactPage() {
                           ))}
                         </select>
                         {fieldErrors.institution_type && (
-                          <p className="mt-1 text-xs text-rose-700">{fieldErrors.institution_type}</p>
+                          <p id="institution_type-error" className="text-red-600 text-xs mt-1.5">
+                            {fieldErrors.institution_type}
+                          </p>
                         )}
                       </div>
-                    </div>
 
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                       <div>
                         <label
                           htmlFor="official_email"
-                          className="block text-sm font-semibold text-navy mb-1.5"
+                          className="block text-sm font-semibold text-slate-900 mb-1.5"
                         >
-                          Official Email Address *
+                          Official Email Address <span className="text-[#042ea8]">*</span>
                         </label>
                         <input
                           id="official_email"
@@ -502,32 +581,40 @@ export function ContactPage() {
                           type="email"
                           required
                           value={formState.official_email}
-                          onChange={(e) => setFormState({ ...formState, official_email: e.target.value })}
+                          onChange={(e) => handleFieldChange('official_email', e.target.value)}
+                          onBlur={() => handleBlur('official_email')}
                           aria-invalid={Boolean(fieldErrors.official_email)}
-                          className="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm text-charcoal focus:border-brand"
+                          aria-describedby={
+                            fieldErrors.official_email ? 'official_email-error' : undefined
+                          }
+                          className={getInputClass('official_email')}
                         />
                         {fieldErrors.official_email && (
-                          <p className="mt-1 text-xs text-rose-700">{fieldErrors.official_email}</p>
+                          <p id="official_email-error" className="text-red-600 text-xs mt-1.5">
+                            {fieldErrors.official_email}
+                          </p>
                         )}
                       </div>
 
                       <div>
                         <label
                           htmlFor="primary_requirement"
-                          className="block text-sm font-semibold text-navy mb-1.5"
+                          className="block text-sm font-semibold text-slate-900 mb-1.5"
                         >
-                          Primary Institutional Requirement *
+                          Primary Institutional Requirement <span className="text-[#042ea8]">*</span>
                         </label>
                         <select
                           id="primary_requirement"
                           name="primary_requirement"
                           required
                           value={formState.primary_requirement}
-                          onChange={(e) =>
-                            setFormState({ ...formState, primary_requirement: e.target.value })
-                          }
+                          onChange={(e) => handleFieldChange('primary_requirement', e.target.value)}
+                          onBlur={() => handleBlur('primary_requirement')}
                           aria-invalid={Boolean(fieldErrors.primary_requirement)}
-                          className="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm text-charcoal bg-white focus:border-brand"
+                          aria-describedby={
+                            fieldErrors.primary_requirement ? 'primary_requirement-error' : undefined
+                          }
+                          className={getInputClass('primary_requirement', true)}
                         >
                           <option value="">Select primary requirement</option>
                           {REQUIREMENT_OPTIONS.map((opt) => (
@@ -537,16 +624,16 @@ export function ContactPage() {
                           ))}
                         </select>
                         {fieldErrors.primary_requirement && (
-                          <p className="mt-1 text-xs text-rose-700">{fieldErrors.primary_requirement}</p>
+                          <p id="primary_requirement-error" className="text-red-600 text-xs mt-1.5">
+                            {fieldErrors.primary_requirement}
+                          </p>
                         )}
                       </div>
-                    </div>
 
-                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
                       <div>
                         <label
                           htmlFor="contact_number"
-                          className="block text-sm font-semibold text-navy mb-1.5"
+                          className="block text-sm font-semibold text-slate-900 mb-1.5"
                         >
                           Contact Number
                         </label>
@@ -555,13 +642,23 @@ export function ContactPage() {
                           name="contact_number"
                           type="tel"
                           value={formState.contact_number}
-                          onChange={(e) => setFormState({ ...formState, contact_number: e.target.value })}
-                          className="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm text-charcoal focus:border-brand"
+                          onChange={(e) => handleFieldChange('contact_number', e.target.value)}
+                          onBlur={() => handleBlur('contact_number')}
+                          aria-invalid={Boolean(fieldErrors.contact_number)}
+                          aria-describedby={
+                            fieldErrors.contact_number ? 'contact_number-error' : undefined
+                          }
+                          className={getInputClass('contact_number')}
                         />
+                        {fieldErrors.contact_number && (
+                          <p id="contact_number-error" className="text-red-600 text-xs mt-1.5">
+                            {fieldErrors.contact_number}
+                          </p>
+                        )}
                       </div>
 
                       <div>
-                        <label htmlFor="city_state" className="block text-sm font-semibold text-navy mb-1.5">
+                        <label htmlFor="city_state" className="block text-sm font-semibold text-slate-900 mb-1.5">
                           City / State
                         </label>
                         <input
@@ -569,15 +666,15 @@ export function ContactPage() {
                           name="city_state"
                           type="text"
                           value={formState.city_state}
-                          onChange={(e) => setFormState({ ...formState, city_state: e.target.value })}
-                          className="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm text-charcoal focus:border-brand"
+                          onChange={(e) => handleFieldChange('city_state', e.target.value)}
+                          className={getInputClass('city_state')}
                         />
                       </div>
 
-                      <div>
+                      <div className="sm:col-span-2">
                         <label
                           htmlFor="preferred_term"
-                          className="block text-sm font-semibold text-navy mb-1.5"
+                          className="block text-sm font-semibold text-slate-900 mb-1.5"
                         >
                           Preferred Academic Term
                         </label>
@@ -587,28 +684,28 @@ export function ContactPage() {
                           type="text"
                           placeholder="e.g., Academic Year 2027-28"
                           value={formState.preferred_term}
-                          onChange={(e) => setFormState({ ...formState, preferred_term: e.target.value })}
-                          className="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm text-charcoal focus:border-brand"
+                          onChange={(e) => handleFieldChange('preferred_term', e.target.value)}
+                          className={getInputClass('preferred_term')}
                         />
                       </div>
-                    </div>
 
-                    <div>
-                      <label
-                        htmlFor="additional_info"
-                        className="block text-sm font-semibold text-navy mb-1.5"
-                      >
-                        Additional Information
-                      </label>
-                      <textarea
-                        id="additional_info"
-                        name="additional_info"
-                        rows={4}
-                        placeholder="Share institutional priorities, learner cohort stages or preferred discovery session timings."
-                        value={formState.additional_info}
-                        onChange={(e) => setFormState({ ...formState, additional_info: e.target.value })}
-                        className="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm text-charcoal focus:border-brand"
-                      />
+                      <div className="sm:col-span-2">
+                        <label
+                          htmlFor="additional_info"
+                          className="block text-sm font-semibold text-slate-900 mb-1.5"
+                        >
+                          Additional Information
+                        </label>
+                        <textarea
+                          id="additional_info"
+                          name="additional_info"
+                          rows={4}
+                          placeholder="Share institutional priorities, learner cohort stages or preferred discovery session timings."
+                          value={formState.additional_info}
+                          onChange={(e) => handleFieldChange('additional_info', e.target.value)}
+                          className={getInputClass('additional_info')}
+                        />
+                      </div>
                     </div>
 
                     <div>
@@ -618,25 +715,26 @@ export function ContactPage() {
                           name="consent_accepted"
                           type="checkbox"
                           checked={formState.consent_accepted}
-                          onChange={(e) =>
-                            setFormState({ ...formState, consent_accepted: e.target.checked })
-                          }
+                          onChange={(e) => handleFieldChange('consent_accepted', e.target.checked)}
+                          onBlur={() => handleBlur('consent_accepted')}
                           aria-invalid={Boolean(fieldErrors.consent_accepted)}
-                          className="mt-1 h-4 w-4 rounded border-slate-300 text-brand focus:ring-brand"
+                          className={`mt-1 h-4 w-4 rounded text-[#042ea8] focus:ring-[#042ea8] ${
+                            fieldErrors.consent_accepted ? 'border-red-400' : 'border-slate-300'
+                          }`}
                         />
-                        <span className="text-sm text-charcoal/90 leading-relaxed">
+                        <span className="text-sm text-slate-700 leading-relaxed">
                           I agree to be contacted regarding this enquiry and acknowledge the{' '}
                           <Link
                             to="/privacy-policy"
-                            className="text-brand font-semibold underline underline-offset-2"
+                            className="text-[#042ea8] hover:text-[#032380] font-semibold underline underline-offset-2"
                           >
                             Privacy Policy
                           </Link>
-                          . *
+                          . <span className="text-[#042ea8]">*</span>
                         </span>
                       </label>
                       {fieldErrors.consent_accepted && (
-                        <p className="mt-1 text-xs text-rose-700">{fieldErrors.consent_accepted}</p>
+                        <p className="text-red-600 text-xs mt-1.5">{fieldErrors.consent_accepted}</p>
                       )}
                     </div>
 
@@ -644,9 +742,13 @@ export function ContactPage() {
                       <button
                         type="submit"
                         disabled={submitting}
-                        className="inline-flex items-center justify-center gap-2 w-full sm:w-auto px-7 py-3.5 rounded-full bg-brand text-white font-semibold text-sm sm:text-base hover:bg-brand-hover disabled:opacity-60 transition-colors shadow-subtle"
+                        className="inline-flex items-center justify-center gap-2.5 w-full sm:w-auto px-7 py-3.5 rounded-xl bg-[#042ea8] text-white font-semibold text-sm sm:text-base hover:bg-[#032380] active:bg-[#02195c] disabled:opacity-60 disabled:cursor-not-allowed transition-all duration-200 shadow-sm hover:shadow-[0_8px_24px_rgba(4,46,168,0.28)]"
                       >
-                        <Send className="w-4 h-4" aria-hidden="true" />
+                        {submitting ? (
+                          <Loader2 className="w-4 h-4 animate-spin" aria-hidden="true" />
+                        ) : (
+                          <Send className="w-4 h-4" aria-hidden="true" />
+                        )}
                         <span>
                           {submitting
                             ? 'Submitting Consultation Request...'

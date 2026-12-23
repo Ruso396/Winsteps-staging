@@ -154,9 +154,9 @@ export function CaseStudiesRollStrip({ caseStudies }: CaseStudiesRollStripProps)
           'linear-gradient(180deg, #EAF0FF 0%, #F1F5FF 42%, #F8FAFF 74%, #FFFFFF 100%)',
       }}
     >
-      {/* Subtle #0645ff ambient radial depth glow behind center strip */}
+      {/* Subtle #042ea8 ambient radial depth glow behind center strip */}
       <div
-        className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/3 w-[680px] max-w-[90vw] h-[300px] rounded-full bg-[#0645ff]/10 blur-3xl"
+        className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/3 w-[680px] max-w-[90vw] h-[300px] rounded-full bg-[#042ea8]/10 blur-3xl"
         aria-hidden="true"
       />
 
@@ -250,10 +250,10 @@ export function CaseStudiesRollStrip({ caseStudies }: CaseStudiesRollStripProps)
                       ref={(el) => {
                         cardRefs.current[flatIndex] = el;
                       }}
-                      className="group w-[300px] sm:w-[356px] lg:w-[392px] shrink-0 rounded-2xl border border-[#0645ff]/15 hover:border-[#0645ff]/60 bg-white overflow-hidden flex flex-col shadow-[0_18px_42px_-18px_rgba(6,69,255,0.22)] hover:shadow-[0_24px_52px_-16px_rgba(6,69,255,0.3)] transition-colors duration-200 will-change-transform"
+                      className="group w-[300px] sm:w-[356px] lg:w-[392px] shrink-0 rounded-2xl border border-[#042ea8]/15 hover:border-[#032380] bg-white overflow-hidden flex flex-col shadow-[0_18px_42px_-18px_rgba(4,46,168,0.22)] hover:shadow-[0_24px_52px_-16px_rgba(4,46,168,0.32)] transition-all duration-200 will-change-transform"
                     >
                       {/* Top Film-Strip Image Frame */}
-                      <div className="relative aspect-[16/10] w-full bg-slate-100 overflow-hidden border-b border-[#0645ff]/10 shrink-0">
+                      <div className="relative aspect-[16/10] w-full bg-slate-100 overflow-hidden border-b border-[#042ea8]/10 shrink-0">
                         <ImageWithFallback
                           src={study.image_url}
                           fallbackSrc={studyFallback.url}
@@ -267,7 +267,7 @@ export function CaseStudiesRollStrip({ caseStudies }: CaseStudiesRollStripProps)
                           aria-hidden="true"
                         />
                         {study.metric_label && (
-                          <span className="absolute top-3 left-3 inline-flex items-center px-3 py-1 rounded-full bg-white/95 text-[#0645ff] border border-[#0645ff]/20 shadow-sm text-[11px] font-bold uppercase tracking-wider">
+                          <span className="absolute top-3 left-3 inline-flex items-center px-3 py-1 rounded-full bg-white/95 text-[#042ea8] border border-[#042ea8]/20 shadow-sm text-[11px] font-bold uppercase tracking-wider">
                             {study.metric_label}
                           </span>
                         )}
@@ -276,7 +276,7 @@ export function CaseStudiesRollStrip({ caseStudies }: CaseStudiesRollStripProps)
                       {/* Readable Content Footer (full existing copy preserved) */}
                       <div className="p-5 sm:p-6 flex flex-col justify-between flex-1">
                         <div>
-                          <h3 className="font-heading text-lg font-bold text-[#10263E] leading-snug group-hover:text-[#0645ff] transition-colors">
+                          <h3 className="font-heading text-lg font-bold text-[#10263E] leading-snug group-hover:text-[#032380] transition-colors">
                             {study.title}
                           </h3>
                           <p className="mt-2.5 text-sm text-charcoal/85 leading-[1.65]">
@@ -286,7 +286,7 @@ export function CaseStudiesRollStrip({ caseStudies }: CaseStudiesRollStripProps)
 
                         {study.attribution && (
                           <div className="mt-5 pt-3.5 border-t border-slate-100 flex items-center gap-2 text-xs text-charcoal/70">
-                            <VerifiedSeal variant="navy" size="sm" />
+                            <VerifiedSeal variant="teal" size="sm" />
                             <span>{study.attribution}</span>
                           </div>
                         )}

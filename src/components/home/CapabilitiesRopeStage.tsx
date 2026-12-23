@@ -74,12 +74,12 @@ function buildStudentRig(): {
   root.rotation.y = Math.PI / 2;
 
   const jacketMat = new THREE.MeshStandardMaterial({
-    color: '#0645ff',
+    color: '#042ea8',
     roughness: 0.42,
     metalness: 0.08,
   });
   const deepBlueMat = new THREE.MeshStandardMaterial({
-    color: '#0537cc',
+    color: '#032380',
     roughness: 0.48,
     metalness: 0.1,
   });
@@ -115,13 +115,13 @@ function buildStudentRig(): {
   });
   const laptopScreenMat = new THREE.MeshStandardMaterial({
     color: '#3b82f6',
-    emissive: '#0645ff',
+    emissive: '#042ea8',
     emissiveIntensity: 0.85,
     roughness: 0.25,
     metalness: 0.2,
   });
   const shadowMat = new THREE.MeshBasicMaterial({
-    color: '#0645ff',
+    color: '#042ea8',
     transparent: true,
     opacity: 0.14,
     depthWrite: false,
@@ -492,7 +492,7 @@ export function CapabilitiesRopeStage({ capabilities }: CapabilitiesRopeStagePro
       const handPxX = handWorld.x + stageW / 2;
       const handPxY = stageH / 2 - handWorld.y;
 
-      // Taut horizontal #0645ff rope connecting student waist knot straight to lead card 01's right edge
+      // Taut horizontal #042ea8 rope connecting student waist knot straight to lead card 01's right edge
       const sag = lerp(10, 1.5, p) + Math.sin(walkPhase) * 1.1;
       const ctrlX = (leadRightX + handPxX) / 2;
       const ctrlY = (cardAnchorY + handPxY) / 2 + sag;
@@ -572,7 +572,7 @@ export function CapabilitiesRopeStage({ capabilities }: CapabilitiesRopeStagePro
             />
             <Link
               to="/ecosystem"
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-white border border-slate-200 text-sm font-semibold text-navy hover:border-[#0645ff] hover:text-[#0645ff] transition-colors shadow-subtle shrink-0"
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-white border border-[#042ea8]/25 text-sm font-semibold text-navy hover:border-[#032380] hover:text-[#032380] hover:bg-[#032380]/[0.07] hover:shadow-[0_6px_20px_rgba(4,46,168,0.14)] active:border-[#02195c] active:bg-[#02195c]/[0.12] active:text-[#02195c] transition-all duration-200 shadow-subtle shrink-0"
             >
               <span>Explore Our Ecosystem</span>
               <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -581,19 +581,19 @@ export function CapabilitiesRopeStage({ capabilities }: CapabilitiesRopeStagePro
 
           {/* Crisp compact SVG banner showing student pulling capabilities */}
           <div className="mb-8 flex items-center gap-3 overflow-hidden" aria-hidden="true">
-            <div className="flex-1 h-[3px] rounded-full bg-gradient-to-r from-[#0645ff]/25 via-[#0645ff]/60 to-[#0645ff]" />
+            <div className="flex-1 h-[3px] rounded-full bg-gradient-to-r from-[#042ea8]/25 via-[#042ea8]/60 to-[#042ea8]" />
             <svg viewBox="0 0 80 96" fill="none" className="w-12 h-14 shrink-0 -scale-x-100">
-              <ellipse cx="40" cy="92" rx="22" ry="4" fill="#0645ff" fillOpacity="0.16" />
-              <rect x="44" y="34" width="14" height="22" rx="5" fill="#0537cc" />
+              <ellipse cx="40" cy="92" rx="22" ry="4" fill="#042ea8" fillOpacity="0.16" />
+              <rect x="44" y="34" width="14" height="22" rx="5" fill="#032380" />
               <path d="M35 60 L29 88 M44 60 L51 88" stroke="#1e293b" strokeWidth="7" strokeLinecap="round" />
-              <path d="M23 89 H33 M47 89 H57" stroke="#0645ff" strokeWidth="4" strokeLinecap="round" />
-              <rect x="29" y="32" width="22" height="30" rx="10" fill="#0645ff" />
+              <path d="M23 89 H33 M47 89 H57" stroke="#042ea8" strokeWidth="4" strokeLinecap="round" />
+              <rect x="29" y="32" width="22" height="30" rx="10" fill="#042ea8" />
               <circle cx="38" cy="20" r="10" fill="#ecc09f" />
               <path d="M28 19 C28 10, 48 10, 48 18 L44 15 H32 Z" fill="#1f2937" />
-              <path d="M33 42 L18 50" stroke="#0645ff" strokeWidth="6" strokeLinecap="round" />
+              <path d="M33 42 L18 50" stroke="#042ea8" strokeWidth="6" strokeLinecap="round" />
               <path d="M8 50 H22 L25 39 H12 Z" fill="#cbd5e1" stroke="#475569" strokeWidth="1.5" />
-              <rect x="13" y="41" width="10" height="7" rx="1" fill="#0645ff" fillOpacity="0.85" />
-              <path d="M47 42 L62 52" stroke="#0645ff" strokeWidth="6" strokeLinecap="round" />
+              <rect x="13" y="41" width="10" height="7" rx="1" fill="#042ea8" fillOpacity="0.85" />
+              <path d="M47 42 L62 52" stroke="#042ea8" strokeWidth="6" strokeLinecap="round" />
             </svg>
           </div>
 
@@ -604,27 +604,27 @@ export function CapabilitiesRopeStage({ capabilities }: CapabilitiesRopeStagePro
                 <Link
                   key={cap.title}
                   to={cap.href}
-                  className="group h-full bg-white rounded-2xl border border-slate-200/90 p-7 flex flex-col justify-between shadow-subtle hover:shadow-card hover:border-[#0645ff] transition-all duration-200 relative overflow-hidden"
+                  className="group h-full bg-white rounded-2xl border border-slate-200/90 p-7 flex flex-col justify-between shadow-subtle hover:shadow-[0_14px_32px_-10px_rgba(4,46,168,0.22)] hover:border-[#032380] active:border-[#02195c] transition-all duration-200 relative overflow-hidden"
                 >
                   <span
-                    className="absolute top-0 left-0 right-0 h-[3px] bg-[#0645ff] scale-x-0 group-hover:scale-x-100 transition-transform duration-200 origin-left"
+                    className="absolute top-0 left-0 right-0 h-[3px] bg-[#042ea8] scale-x-0 group-hover:scale-x-100 transition-transform duration-200 origin-left"
                     aria-hidden="true"
                   />
                   <div>
                     <div className="flex items-center justify-between mb-5">
-                      <div className="w-11 h-11 rounded-xl bg-[#EBF0FF] text-[#0645ff] flex items-center justify-center group-hover:bg-[#0645ff] group-hover:text-white transition-colors">
+                      <div className="w-11 h-11 rounded-xl bg-[#EBF0FF] text-[#042ea8] flex items-center justify-center group-hover:bg-[#032380] group-hover:text-white transition-colors">
                         <Icon className="w-5 h-5" strokeWidth={1.75} aria-hidden="true" />
                       </div>
-                      <span className="font-heading text-xs font-extrabold tracking-widest text-slate-400 group-hover:text-[#0645ff] transition-colors">
+                      <span className="font-heading text-xs font-extrabold tracking-widest text-slate-400 group-hover:text-[#032380] transition-colors">
                         {cap.code}
                       </span>
                     </div>
-                    <h3 className="font-heading text-lg font-bold text-navy group-hover:text-[#0645ff] transition-colors leading-snug">
+                    <h3 className="font-heading text-lg font-bold text-navy group-hover:text-[#032380] transition-colors leading-snug">
                       {cap.title}
                     </h3>
                     <p className="mt-2.5 text-sm text-charcoal/85 leading-relaxed">{cap.description}</p>
                   </div>
-                  <div className="mt-6 pt-4 border-t border-slate-100 inline-flex items-center justify-between text-xs font-semibold text-[#0645ff]">
+                  <div className="mt-6 pt-4 border-t border-slate-100 inline-flex items-center justify-between text-xs font-semibold text-[#042ea8] group-hover:text-[#032380] transition-colors">
                     <span>Explore capability</span>
                     <ArrowRight
                       className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-1"
@@ -660,19 +660,19 @@ export function CapabilitiesRopeStage({ capabilities }: CapabilitiesRopeStagePro
                 <div className="w-28 h-1.5 rounded-full bg-slate-200/90 overflow-hidden">
                   <div
                     ref={progressBarRef}
-                    className="h-full w-full bg-[#0645ff] origin-left scale-x-0 rounded-full"
+                    className="h-full w-full bg-[#042ea8] origin-left scale-x-0 rounded-full"
                   />
                 </div>
                 <span
                   ref={progressLabelRef}
-                  className="text-[11px] font-bold uppercase tracking-wider text-[#0645ff] tabular-nums w-20"
+                  className="text-[11px] font-bold uppercase tracking-wider text-[#042ea8] tabular-nums w-20"
                 >
                   0 / 4 pulled
                 </span>
               </div>
               <Link
                 to="/ecosystem"
-                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-white border border-slate-200 text-sm font-semibold text-navy hover:border-[#0645ff] hover:text-[#0645ff] transition-colors shadow-subtle shrink-0"
+                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-white border border-[#042ea8]/25 text-sm font-semibold text-navy hover:border-[#032380] hover:text-[#032380] hover:bg-[#032380]/[0.07] hover:shadow-[0_6px_20px_rgba(4,46,168,0.14)] active:border-[#02195c] active:bg-[#02195c]/[0.12] active:text-[#02195c] transition-all duration-200 shadow-subtle shrink-0"
               >
                 <span>Explore Our Ecosystem</span>
                 <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -685,7 +685,7 @@ export function CapabilitiesRopeStage({ capabilities }: CapabilitiesRopeStagePro
         <div ref={stageRef} className="relative w-full h-[330px] xl:h-[350px] shrink-0">
           {/* Subtle floor track baseline aligned with student feet & card bottoms */}
           <div
-            className="pointer-events-none absolute inset-x-0 bottom-6 border-b-2 border-dashed border-[#0645ff]/20"
+            className="pointer-events-none absolute inset-x-0 bottom-6 border-b-2 border-dashed border-[#042ea8]/20"
             aria-hidden="true"
           />
 
@@ -704,7 +704,7 @@ export function CapabilitiesRopeStage({ capabilities }: CapabilitiesRopeStagePro
                   className="relative shrink-0 h-[268px] xl:h-[282px]"
                   style={{ width: `${cardWidth}px` }}
                 >
-                  {/* Inter-card taut #0645ff rope tether connecting adjacent cards */}
+                  {/* Inter-card taut #042ea8 rope tether connecting adjacent cards */}
                   {!isLast && (
                     <div
                       className="pointer-events-none absolute top-1/2 -translate-y-1/2 flex items-center"
@@ -714,37 +714,37 @@ export function CapabilitiesRopeStage({ capabilities }: CapabilitiesRopeStagePro
                       }}
                       aria-hidden="true"
                     >
-                      <span className="w-2 h-2 -ml-1 rounded-full bg-[#0645ff] ring-2 ring-white shrink-0" />
-                      <span className="flex-1 h-[3.5px] bg-[#0645ff]" />
-                      <span className="w-2 h-2 -mr-1 rounded-full bg-[#0645ff] ring-2 ring-white shrink-0" />
+                      <span className="w-2 h-2 -ml-1 rounded-full bg-[#042ea8] ring-2 ring-white shrink-0" />
+                      <span className="flex-1 h-[3.5px] bg-[#042ea8]" />
+                      <span className="w-2 h-2 -mr-1 rounded-full bg-[#042ea8] ring-2 ring-white shrink-0" />
                     </div>
                   )}
 
                   <Link
                     to={cap.href}
-                    className="group h-full bg-white rounded-2xl border border-slate-200/90 hover:border-[#0645ff] p-6 xl:p-7 flex flex-col justify-between shadow-card hover:shadow-elevated transition-all duration-200 hover:-translate-y-1 relative overflow-hidden"
+                    className="group h-full bg-white rounded-2xl border border-slate-200/90 hover:border-[#032380] active:border-[#02195c] p-6 xl:p-7 flex flex-col justify-between shadow-card hover:shadow-[0_16px_36px_-10px_rgba(4,46,168,0.25)] transition-all duration-200 hover:-translate-y-1 relative overflow-hidden"
                   >
                     <span
-                      className="absolute top-0 left-0 right-0 h-[3px] bg-[#0645ff] scale-x-0 group-hover:scale-x-100 transition-transform duration-200 origin-left"
+                      className="absolute top-0 left-0 right-0 h-[3px] bg-[#042ea8] scale-x-0 group-hover:scale-x-100 transition-transform duration-200 origin-left"
                       aria-hidden="true"
                     />
                     <div>
                       <div className="flex items-center justify-between mb-5">
-                        <div className="w-11 h-11 rounded-xl bg-[#EBF0FF] text-[#0645ff] flex items-center justify-center group-hover:bg-[#0645ff] group-hover:text-white transition-colors">
+                        <div className="w-11 h-11 rounded-xl bg-[#EBF0FF] text-[#042ea8] flex items-center justify-center group-hover:bg-[#032380] group-hover:text-white transition-colors">
                           <Icon className="w-5 h-5" strokeWidth={1.75} aria-hidden="true" />
                         </div>
-                        <span className="font-heading text-xs font-extrabold tracking-widest text-slate-400 group-hover:text-[#0645ff] transition-colors">
+                        <span className="font-heading text-xs font-extrabold tracking-widest text-slate-400 group-hover:text-[#032380] transition-colors">
                           {cap.code}
                         </span>
                       </div>
-                      <h3 className="font-heading text-[1.05rem] xl:text-lg font-bold text-navy group-hover:text-[#0645ff] transition-colors leading-snug">
+                      <h3 className="font-heading text-[1.05rem] xl:text-lg font-bold text-navy group-hover:text-[#032380] transition-colors leading-snug">
                         {cap.title}
                       </h3>
                       <p className="mt-2.5 text-[13px] xl:text-sm text-charcoal/85 leading-relaxed">
                         {cap.description}
                       </p>
                     </div>
-                    <div className="pt-4 border-t border-slate-100 inline-flex items-center justify-between text-xs font-semibold text-[#0645ff]">
+                    <div className="pt-4 border-t border-slate-100 inline-flex items-center justify-between text-xs font-semibold text-[#042ea8] group-hover:text-[#032380] transition-colors">
                       <span>Explore capability</span>
                       <ArrowRight
                         className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-1"
@@ -757,7 +757,7 @@ export function CapabilitiesRopeStage({ capabilities }: CapabilitiesRopeStagePro
             })}
           </div>
 
-          {/* Taut #0645ff Rope Connecting Lead Card 01 Right Edge -> Student Waist Knot */}
+          {/* Taut #042ea8 Rope Connecting Lead Card 01 Right Edge -> Student Waist Knot */}
           <svg
             className="pointer-events-none absolute inset-0 w-full h-full z-20 overflow-visible"
             aria-hidden="true"
@@ -765,7 +765,7 @@ export function CapabilitiesRopeStage({ capabilities }: CapabilitiesRopeStagePro
             <path
               ref={ropePathRef}
               fill="none"
-              stroke="#0645ff"
+              stroke="#042ea8"
               strokeWidth="4"
               strokeLinecap="round"
             />
@@ -781,7 +781,7 @@ export function CapabilitiesRopeStage({ capabilities }: CapabilitiesRopeStagePro
             <circle
               ref={cardAnchorDotRef}
               r="6"
-              fill="#0645ff"
+              fill="#042ea8"
               stroke="#ffffff"
               strokeWidth="2.5"
             />

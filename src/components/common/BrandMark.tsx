@@ -17,9 +17,9 @@ export function BrandMark({ variant = 'default', className = 'h-10 w-auto' }: Br
   const [imgFailed, setImgFailed] = useState(false);
 
   if (imgFailed) {
-    const bg = variant === 'inverted' ? '#0645ff' : '#10263E';
+    const bg = variant === 'inverted' ? '#042ea8' : '#10263E';
     const stepOne = '#FFFFFF';
-    const stepTwo = variant === 'inverted' ? '#FFFFFF' : '#0645ff';
+    const stepTwo = variant === 'inverted' ? '#FFFFFF' : '#042ea8';
 
     return (
       <span className="inline-flex items-center gap-2.5 shrink-0">

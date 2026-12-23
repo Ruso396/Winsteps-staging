@@ -10,9 +10,9 @@ export default {
           light: '#1A3A5C',
         },
         brand: {
-          DEFAULT: '#0645ff',
-          hover: '#0537cc',
-          active: '#042ea8',
+          DEFAULT: '#042ea8',
+          hover: '#032380',
+          active: '#02195c',
           soft: '#EBF0FF',
           tint: '#F4F7FF',
         },

@@ -1,12 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 92" fill="none">
-  <!-- 01 I — Identify: bold geometric wordmark + #0645ff target/lens accent -->
+  <!-- 01 I — Identify: bold geometric wordmark + #042ea8 target/lens accent -->
   <g transform="translate(18, 18)">
-    <circle cx="28" cy="28" r="22" stroke="#0645ff" stroke-width="4.5" />
-    <circle cx="28" cy="28" r="10" fill="#0645ff" />
+    <circle cx="28" cy="28" r="22" stroke="#042ea8" stroke-width="4.5" />
+    <circle cx="28" cy="28" r="10" fill="#042ea8" />
     <circle cx="28" cy="28" r="4" fill="#ffffff" />
-    <path d="M44 44 L54 54" stroke="#0645ff" stroke-width="5.5" stroke-linecap="round" />
+    <path d="M44 44 L54 54" stroke="#042ea8" stroke-width="5.5" stroke-linecap="round" />
   </g>
-  <text x="86" y="42" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="11" font-weight="700" letter-spacing="2.2" fill="#0645ff">01 · I</text>
+  <text x="86" y="42" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="11" font-weight="700" letter-spacing="2.2" fill="#042ea8">01 · I</text>
   <text x="86" y="69" font-family="Manrope, Inter, system-ui, sans-serif" font-size="31" font-weight="800" letter-spacing="-0.8" fill="#0f172a">Identify</text>
-  <rect x="86" y="75" width="44" height="3.5" rx="1.75" fill="#0645ff" />
+  <rect x="86" y="75" width="44" height="3.5" rx="1.75" fill="#042ea8" />
 </svg>

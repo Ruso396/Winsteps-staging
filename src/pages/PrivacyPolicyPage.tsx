@@ -13,7 +13,7 @@ export function PrivacyPolicyPage() {
 
       <section className="bg-navy bg-institutional-grid text-white pt-[116px] pb-14 sm:pt-[132px] sm:pb-16 md:pt-[168px] border-b border-navy-light">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-3">
-          <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-teal">
+          <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-sky-300">
             <VerifiedSeal variant="onDark" size="sm" />
             <span>Legal Governance</span>
           </div>
@@ -70,7 +70,7 @@ export function PrivacyPolicyPage() {
             <p>
               Institutional representatives wishing to update or request removal of their enquiry contact
               information may write to{' '}
-              <a href="mailto:connect@winsteps.academy" className="text-teal-accessible font-semibold underline">
+              <a href="mailto:connect@winsteps.academy" className="text-[#042ea8] hover:text-[#032380] font-semibold underline transition-colors">
                 connect@winsteps.academy
               </a>
               .

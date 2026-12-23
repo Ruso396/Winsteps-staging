@@ -1,20 +1,20 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 92" fill="none">
   <defs>
     <linearGradient id="transformGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#0645ff" />
+      <stop offset="0%" stop-color="#042ea8" />
       <stop offset="100%" stop-color="#00a3ff" />
     </linearGradient>
     <linearGradient id="transformIconGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#0645ff" />
+      <stop offset="0%" stop-color="#042ea8" />
       <stop offset="100%" stop-color="#00a3ff" />
     </linearGradient>
   </defs>
-  <!-- 06 T — Transform: gradient #0645ff -> #00a3ff wordmark + forward shift chevron -->
+  <!-- 06 T — Transform: gradient #042ea8 -> #00a3ff wordmark + forward shift chevron -->
   <g transform="translate(16, 20)">
-    <path d="M6 12 L22 27 L6 42" stroke="#0645ff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M6 12 L22 27 L6 42" stroke="#042ea8" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
     <path d="M22 12 L38 27 L22 42" stroke="url(#transformIconGrad)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
     <path d="M38 12 L50 27 L38 42" stroke="#00a3ff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.85" />
   </g>
-  <text x="80" y="40" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="11" font-weight="700" letter-spacing="2.2" fill="#0645ff">06 · T</text>
+  <text x="80" y="40" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="11" font-weight="700" letter-spacing="2.2" fill="#042ea8">06 · T</text>
   <text x="80" y="69" font-family="Manrope, Inter, system-ui, sans-serif" font-size="29" font-weight="800" letter-spacing="-0.6" fill="url(#transformGrad)">Transform</text>
 </svg>

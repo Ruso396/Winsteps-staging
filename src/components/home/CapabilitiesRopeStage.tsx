@@ -533,11 +533,14 @@ export function CapabilitiesRopeStage({ capabilities }: CapabilitiesRopeStagePro
       }
     };
 
-    const ro = new ResizeObserver(() => {
-      applySize();
-      renderFrame(smoothProgress);
-    });
-    ro.observe(stageEl);
+    const ro =
+      typeof ResizeObserver !== 'undefined'
+        ? new ResizeObserver(() => {
+            applySize();
+            renderFrame(smoothProgress);
+          })
+        : null;
+    ro?.observe(stageEl);
 
     applySize();
     renderFrame(smoothProgress);
@@ -548,7 +551,7 @@ export function CapabilitiesRopeStage({ capabilities }: CapabilitiesRopeStagePro
     return () => {
       disposed = true;
       if (rafId !== null) window.cancelAnimationFrame(rafId);
-      ro.disconnect();
+      ro?.disconnect();
       window.removeEventListener('scroll', scheduleRender);
       window.removeEventListener('resize', scheduleRender);
       canvasEl.removeEventListener('webglcontextlost', onContextLost);

@@ -42,9 +42,9 @@ export function EcosystemPage() {
     publicApi
       .getEcosystemContent()
       .then((res) => {
-        if (!mounted) return;
+        if (!mounted || !res || !Array.isArray(res.banners)) return;
         setData(res);
-        setSettings(res.settings);
+        if (res.settings) setSettings(res.settings);
       })
       .catch(() => {});
     return () => {
@@ -52,7 +52,9 @@ export function EcosystemPage() {
     };
   }, []);
 
-  const heroBanner = data?.banners.find((b) => b.section_key === 'hero');
+  const heroBanner = Array.isArray(data?.banners)
+    ? data.banners.find((b) => b.section_key === 'hero')
+    : undefined;
 
   return (
     <PublicLayout settingsOverride={settings}>

@@ -56,14 +56,38 @@ async function request<T>(path: string, options: RequestInit = {}, withAuth = fa
     headers,
   });
 
-  const payload = await res.json().catch(() => ({}));
-  if (!res.ok) {
-    const error = new Error(payload.error || 'Request failed.') as Error & {
+  const contentType = res.headers.get('content-type') || '';
+  const isJson = contentType.includes('application/json');
+
+  // Guard against SPA rewrite fallbacks (e.g. Vercel returning HTTP 200 text/html for /api/*)
+  if (!isJson) {
+    const error = new Error('API returned a non-JSON response.') as Error & {
       status?: number;
       fields?: Record<string, string>;
     };
     error.status = res.status;
-    error.fields = payload.fields;
+    throw error;
+  }
+
+  let payload: Record<string, unknown>;
+  try {
+    payload = (await res.json()) as Record<string, unknown>;
+  } catch {
+    const error = new Error('Invalid JSON response from API.') as Error & {
+      status?: number;
+      fields?: Record<string, string>;
+    };
+    error.status = res.status;
+    throw error;
+  }
+
+  if (!res.ok) {
+    const error = new Error((payload?.error as string) || 'Request failed.') as Error & {
+      status?: number;
+      fields?: Record<string, string>;
+    };
+    error.status = res.status;
+    error.fields = payload?.fields as Record<string, string> | undefined;
     throw error;
   }
 

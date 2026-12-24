@@ -162,9 +162,9 @@ export function HomePage() {
     publicApi
       .getHomeContent()
       .then((res) => {
-        if (!mounted) return;
+        if (!mounted || !res || !Array.isArray(res.banners)) return;
         setData(res);
-        setSettings(res.settings);
+        if (res.settings) setSettings(res.settings);
       })
       .catch(() => {
         // Fallback editorial copy stays active if backend is unreachable
@@ -175,15 +175,21 @@ export function HomePage() {
   }, []);
 
   const findBanner = (sectionKey: string): BannerItem | undefined =>
-    data?.banners.find((b) => b.section_key === sectionKey);
+    Array.isArray(data?.banners) ? data.banners.find((b) => b.section_key === sectionKey) : undefined;
 
   const heroBanner = findBanner('hero');
   const discoveryBanner = findBanner('discovery_cta');
 
   const schoolCard = data?.school_cards?.[0] || FALLBACK_SCHOOL_CARD;
   const higherEdCard = data?.higher_ed_cards?.[0] || FALLBACK_HIGHER_ED_CARD;
-  const caseStudies = data ? data.case_studies : FALLBACK_CASE_STUDIES;
-  const evidenceCards = data?.settings?.show_evidence_module ? data.evidence_cards : [];
+  const caseStudies =
+    Array.isArray(data?.case_studies) && data.case_studies.length > 0
+      ? data.case_studies
+      : FALLBACK_CASE_STUDIES;
+  const evidenceCards =
+    data?.settings?.show_evidence_module && Array.isArray(data?.evidence_cards)
+      ? data.evidence_cards
+      : [];
 
   return (
     <PublicLayout settingsOverride={settings}>

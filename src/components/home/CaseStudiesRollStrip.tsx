@@ -29,8 +29,10 @@ export function CaseStudiesRollStrip({ caseStudies }: CaseStudiesRollStripProps)
   const offsetRef = useRef(0);
   const [reducedMotion, setReducedMotion] = useState(false);
 
+  const safeCaseStudies = Array.isArray(caseStudies) ? caseStudies : [];
+
   // Repeat at least 2 full sets (or 3 if fewer than 3 cards) for a completely seamless infinite loop.
-  const repeatCount = caseStudies.length <= 2 ? 4 : 3;
+  const repeatCount = safeCaseStudies.length <= 2 ? 4 : 3;
   const repeatedIndices = Array.from({ length: repeatCount }, (_, i) => i);
 
   useEffect(() => {
@@ -45,7 +47,7 @@ export function CaseStudiesRollStrip({ caseStudies }: CaseStudiesRollStripProps)
     const viewportEl = viewportRef.current;
     const trackEl = trackRef.current;
     const firstSetEl = firstSetRef.current;
-    if (!viewportEl || !trackEl || !firstSetEl || caseStudies.length === 0) return;
+    if (!viewportEl || !trackEl || !firstSetEl || safeCaseStudies.length === 0) return;
 
     if (reducedMotion) {
       trackEl.style.transform = '';
@@ -124,7 +126,7 @@ export function CaseStudiesRollStrip({ caseStudies }: CaseStudiesRollStripProps)
       window.cancelAnimationFrame(rafId);
       ro.disconnect();
     };
-  }, [caseStudies.length, reducedMotion]);
+  }, [safeCaseStudies.length, reducedMotion]);
 
   const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
     if (reducedMotion || e.button !== 0) return;
@@ -241,9 +243,9 @@ export function CaseStudiesRollStrip({ caseStudies }: CaseStudiesRollStripProps)
                   transformStyle: reducedMotion ? undefined : 'preserve-3d',
                 }}
               >
-                {caseStudies.map((study, idx) => {
+                {safeCaseStudies.map((study, idx) => {
                   const studyFallback = getCaseStudyFallback(study.title, study.metric_label, idx);
-                  const flatIndex = setIdx * caseStudies.length + idx;
+                  const flatIndex = setIdx * safeCaseStudies.length + idx;
                   return (
                     <article
                       key={`${setIdx}-${study.id}`}

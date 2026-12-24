@@ -52,9 +52,9 @@ export function CompanyPage() {
     publicApi
       .getCompanyContent()
       .then((res) => {
-        if (!mounted) return;
+        if (!mounted || !res || !Array.isArray(res.banners)) return;
         setData(res);
-        setSettings(res.settings);
+        if (res.settings) setSettings(res.settings);
       })
       .catch(() => {});
     return () => {
@@ -62,8 +62,10 @@ export function CompanyPage() {
     };
   }, []);
 
-  const heroBanner = data?.banners.find((b) => b.section_key === 'hero');
-  const leadership = data?.leadership || [];
+  const heroBanner = Array.isArray(data?.banners)
+    ? data.banners.find((b) => b.section_key === 'hero')
+    : undefined;
+  const leadership = Array.isArray(data?.leadership) ? data.leadership : [];
 
   return (
     <PublicLayout settingsOverride={settings}>

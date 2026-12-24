@@ -26,7 +26,23 @@ export function Reveal({ children, className = '', delayMs = 0 }: RevealProps) {
     }
 
     const el = ref.current;
-    if (!el) return;
+    if (!el) {
+      setVisible(true);
+      return;
+    }
+
+    // Reveal immediately if already inside viewport on mount or after refresh/popstate
+    const checkInView = () => {
+      const rect = el.getBoundingClientRect();
+      const vh = window.innerHeight || 800;
+      if (rect.top < vh + 40 && rect.bottom > -40) {
+        setVisible(true);
+        return true;
+      }
+      return false;
+    };
+
+    if (checkInView()) return;
 
     const observer = new IntersectionObserver(
       (entries) => {
@@ -37,11 +53,15 @@ export function Reveal({ children, className = '', delayMs = 0 }: RevealProps) {
           }
         }
       },
-      { threshold: 0.08, rootMargin: '0px 0px -32px 0px' }
+      { threshold: 0.05, rootMargin: '0px 0px -16px 0px' }
     );
 
     observer.observe(el);
-    return () => observer.disconnect();
+    window.addEventListener('popstate', checkInView);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener('popstate', checkInView);
+    };
   }, []);
 
   return (

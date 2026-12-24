@@ -469,9 +469,12 @@ export function CentresStackedDeck() {
     window.matchMedia &&
     window.matchMedia('(prefers-reduced-motion: reduce)').matches
   );
-  const [isDesktop, setIsDesktop] = useState(() =>
-    typeof window !== 'undefined' ? window.innerWidth >= 1024 : true
-  );
+  const [viewportTier, setViewportTier] = useState<'mobile' | 'tablet' | 'desktop'>(() => {
+    if (typeof window === 'undefined') return 'desktop';
+    if (window.innerWidth >= 1024) return 'desktop';
+    if (window.innerWidth >= 768) return 'tablet';
+    return 'mobile';
+  });
 
   useEffect(() => {
     const mq =
@@ -481,7 +484,11 @@ export function CentresStackedDeck() {
     const onMq = (e: MediaQueryListEvent) => setReducedMotion(e.matches);
     mq?.addEventListener('change', onMq);
 
-    const onResize = () => setIsDesktop(window.innerWidth >= 1024);
+    const onResize = () => {
+      if (window.innerWidth >= 1024) setViewportTier('desktop');
+      else if (window.innerWidth >= 768) setViewportTier('tablet');
+      else setViewportTier('mobile');
+    };
     window.addEventListener('resize', onResize, { passive: true });
     return () => {
       mq?.removeEventListener('change', onMq);
@@ -528,7 +535,7 @@ export function CentresStackedDeck() {
       window.removeEventListener('scroll', onScroll);
       window.removeEventListener('resize', onScroll);
     };
-  }, [reducedMotion, isDesktop]);
+  }, [reducedMotion, viewportTier]);
 
   return (
     <div className="space-y-8 sm:space-y-10 [overflow-x:clip]">
@@ -549,7 +556,7 @@ export function CentresStackedDeck() {
       </div>
 
       {/* Sticky Stacked Split-Card Deck */}
-      <div className="space-y-8 lg:space-y-12 pb-16">
+      <div className="max-w-[1020px] xl:max-w-[1060px] mx-auto space-y-8 lg:space-y-14 pb-20 lg:pb-24">
         {CENTRES.map((centre, idx) => (
           <div
             key={centre.name}
@@ -557,19 +564,24 @@ export function CentresStackedDeck() {
               cardRefs.current[idx] = el;
             }}
             style={{
-              top: isDesktop ? `${140 + idx * 20}px` : `${88 + idx * 10}px`,
+              top:
+                viewportTier === 'desktop'
+                  ? `${152 + idx * 10}px`
+                  : viewportTier === 'tablet'
+                    ? `${136 + idx * 12}px`
+                    : `${88 + idx * 10}px`,
               zIndex: 10 + idx,
             }}
             className={`${
               reducedMotion ? 'relative' : 'sticky'
-            } origin-top rounded-[28px] sm:rounded-[32px] overflow-hidden bg-white border border-slate-200/80 shadow-[0_24px_60px_-28px_rgba(16,38,62,0.24)] grid grid-cols-1 lg:grid-cols-2 min-h-[420px] sm:min-h-[460px] lg:min-h-[490px] will-change-transform`}
+            } origin-top rounded-[26px] sm:rounded-[30px] overflow-hidden bg-white border border-slate-200/80 shadow-[0_24px_60px_-28px_rgba(16,38,62,0.24)] grid grid-cols-1 lg:grid-cols-2 min-h-[400px] lg:h-[min(500px,calc(100vh-224px))] lg:min-h-[360px] will-change-transform`}
           >
             {/* Left White Copy Column */}
-            <div className="bg-white p-7 sm:p-10 lg:p-12 flex flex-col justify-between">
-              <div className="space-y-6">
+            <div className="bg-white p-6 lg:p-7 flex flex-col justify-between min-h-0">
+              <div className="space-y-3 sm:space-y-4">
                 <div className="flex items-center justify-between gap-4">
                   <div className="flex items-center gap-3">
-                    <span className="font-heading text-lg sm:text-xl font-extrabold tracking-tight text-[#042ea8]">
+                    <span className="font-heading text-base sm:text-lg font-extrabold tracking-tight text-[#042ea8]">
                       {centre.fraction}
                     </span>
                     <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-400">
@@ -580,21 +592,21 @@ export function CentresStackedDeck() {
                 </div>
 
                 <div>
-                  <h4 className="font-heading text-2xl sm:text-3xl lg:text-[2.1rem] font-bold text-[#10263E] tracking-[-0.02em] leading-[1.15]">
+                  <h4 className="font-heading text-xl sm:text-2xl lg:text-[1.75rem] font-bold text-[#10263E] tracking-[-0.02em] leading-[1.14]">
                     {centre.name}
                   </h4>
-                  <p className="mt-3.5 text-base sm:text-lg text-slate-600 leading-[1.65] max-w-md">
+                  <p className="mt-2 text-sm sm:text-[15px] text-slate-600 leading-[1.55] max-w-md">
                     {centre.detail}
                   </p>
                 </div>
               </div>
 
               {/* Clean Hairline Focus List (derived strictly from exact Centre copy) */}
-              <ul className="mt-8 divide-y divide-slate-200/80 border-t border-b border-slate-200/80">
+              <ul className="mt-4 lg:mt-5 divide-y divide-slate-200/80 border-t border-b border-slate-200/80">
                 {centre.pillars.map((item) => (
                   <li
                     key={item}
-                    className="py-3.5 flex items-center gap-3 text-sm sm:text-[0.95rem] font-medium text-[#10263E]"
+                    className="py-2 lg:py-2.5 flex items-center gap-2.5 text-[13px] sm:text-sm font-medium text-[#10263E] leading-snug"
                   >
                     <span
                       className="w-2 h-2 rounded-sm shrink-0"
@@ -609,13 +621,13 @@ export function CentresStackedDeck() {
 
             {/* Right Colored Surface + Interactive 3D Three.js Stage */}
             <div
-              className="p-6 sm:p-8 lg:p-9 flex items-center justify-center"
+              className="p-4 sm:p-5 lg:p-6 flex items-center justify-center min-h-0"
               style={{ backgroundColor: centre.panelBg }}
             >
-              <div className="relative w-full h-[260px] sm:h-[310px] lg:h-full min-h-[260px] rounded-2xl sm:rounded-3xl bg-white/[0.12] border border-white/25 backdrop-blur-[2px] overflow-hidden shadow-[inset_0_1px_0_rgba(255,255,255,0.28)]">
+              <div className="relative w-full h-[240px] sm:h-[270px] lg:h-full lg:min-h-0 rounded-2xl bg-white/[0.12] border border-white/25 backdrop-blur-[2px] overflow-hidden shadow-[inset_0_1px_0_rgba(255,255,255,0.28)]">
                 <span
                   aria-hidden="true"
-                  className="pointer-events-none absolute top-4 left-4 z-10 text-[11px] font-bold uppercase tracking-[0.16em] text-white/80"
+                  className="pointer-events-none absolute top-3.5 left-3.5 z-10 text-[11px] font-bold uppercase tracking-[0.16em] text-white/80"
                 >
                   {centre.code}
                 </span>
@@ -627,11 +639,13 @@ export function CentresStackedDeck() {
       </div>
 
       {/* Exact Bottom Scope Note */}
-      <p className="text-xs sm:text-[13px] text-slate-600 pt-2 border-t border-slate-200/80 leading-relaxed max-w-4xl">
-        Proposed Centres of Excellence are customised engagement models rather than pre-built operational
-        facilities. Infrastructure, staffing, safeguarding, commercial terms and renewal are scoped
-        separately with each institution.
-      </p>
+      <div className="max-w-[1020px] xl:max-w-[1060px] mx-auto">
+        <p className="text-xs sm:text-[13px] text-slate-600 pt-3 border-t border-slate-200/80 leading-relaxed max-w-4xl">
+          Proposed Centres of Excellence are customised engagement models rather than pre-built operational
+          facilities. Infrastructure, staffing, safeguarding, commercial terms and renewal are scoped
+          separately with each institution.
+        </p>
+      </div>
     </div>
   );
 }

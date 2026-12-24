@@ -5,15 +5,24 @@ const WINSTEPS_LOGO_SRC = '/assets/images/Glossy%20WINSTEPS%20Tech%20Logo.png';
 interface BrandMarkProps {
   variant?: 'default' | 'inverted';
   className?: string;
+  src?: string;
+  width?: number;
+  height?: number;
 }
 
 /**
- * Renders the official WINSTEPS glossy logo image with an automatic fallback
+ * Renders the official WINSTEPS logo image with an automatic fallback
  * to the architectural ascending-steps SVG monogram if the asset fails to load.
  * On dark surfaces (`variant="inverted"`), wraps the logo in a clean white
  * backdrop pill so dark navy wordmark text remains crisp and readable.
  */
-export function BrandMark({ variant = 'default', className = 'h-10 w-auto' }: BrandMarkProps) {
+export function BrandMark({
+  variant = 'default',
+  className = 'h-10 w-auto',
+  src = WINSTEPS_LOGO_SRC,
+  width = 2100,
+  height = 749,
+}: BrandMarkProps) {
   const [imgFailed, setImgFailed] = useState(false);
 
   if (imgFailed) {
@@ -60,10 +69,10 @@ export function BrandMark({ variant = 'default', className = 'h-10 w-auto' }: Br
 
   const img = (
     <img
-      src={WINSTEPS_LOGO_SRC}
+      src={src}
       alt="WINSTEPS — An Initiative of RK Infowork Solutions"
-      width={2100}
-      height={749}
+      width={width}
+      height={height}
       onError={() => setImgFailed(true)}
       className={`object-contain max-w-full ${className}`}
     />

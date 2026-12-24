@@ -64,7 +64,12 @@ export function Header() {
               aria-label="WINSTEPS Home"
               onClick={() => setMobileOpen(false)}
             >
-              <BrandMark className="h-8 sm:h-10 w-auto object-contain transition-transform duration-200 group-hover:-translate-y-0.5" />
+              <BrandMark
+                src="/assets/images/Winsteps-Logo-final-01-transparent.png"
+                width={1200}
+                height={575}
+                className="h-11 sm:h-12 w-auto object-contain transition-transform duration-200 group-hover:-translate-y-0.5"
+              />
               <span className="sr-only">WINSTEPS</span>
               <span
                 className="hidden xl:inline-block h-6 w-px bg-slate-200"

@@ -26,6 +26,12 @@
     outline: 2px solid #042ea8;
     outline-offset: 2px;
   }
+
+  footer a:focus-visible,
+  footer button:focus-visible {
+    outline: 1.5px solid rgba(255, 255, 255, 0.38);
+    outline-offset: 3px;
+  }
 }
 
 /* Ultra-subtle institutional grid background texture for dark hero & editorial bands */
